@@ -83,7 +83,7 @@ with onglet1:
     st.markdown("À travers ce tableau de bord, découvrez les grandes évolutions de la consommation énergétique française et les différences qui se dessinent entre les territoires.")
 
     # --- Le plan, en 3 cartes ---
-    st.markdown("### Ce que révèlent les données")
+    st.markdown("### Décryptage de la consommation énergétique")
     c1, c2, c3 = st.columns(3)
     with c1.container(border=True):
         st.markdown("**1. L'évolution dans le temps**")
