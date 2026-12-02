@@ -146,7 +146,7 @@ with onglet2:
         "Elle passe ainsi d'environ 470 TWh en 2018 à 350 TWh en 2025. " \
         "À l'inverse, la consommation d'électricité reste relativement stable sur l'ensemble de la période, malgré une légère diminution à partir de 2022, " \
         "avant de se maintenir autour de 400 TWh")
-    st.info("**Qu'est-ce qu'on peut en déduire ?** La consommation d'énergie en France n'évolue pas " \
+    st.info("**DEDUCTION** La consommation d'énergie en France n'évolue pas " \
         "de la même manière selon le type d'énergie. " \
         "Le gaz connaît une forte baisse, " \
         "tandis que l'électricité reste globalement stable. " \
