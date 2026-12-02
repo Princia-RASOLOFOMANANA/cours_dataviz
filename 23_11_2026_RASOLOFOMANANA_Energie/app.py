@@ -14,7 +14,7 @@ st.markdown("""
 .stTabs [data-testid="stTab"] p { font-weight: 700; font-size: 1.1rem; }
 
 /* Cartes des chiffres clés */
-.kpi { border-radius: 14px; padding: 1.2rem; text-align: center; color: white; }
+.kpi { background: #0A1A33; border-radius: 14px; padding: 1.2rem; text-align: center; color: white; }
 .kpi .valeur { font-size: 2.4rem; font-weight: 800; line-height: 1.1; }
 .kpi .libelle { font-size: 1rem; opacity: 0.9; margin-top: .3rem; }
 
@@ -88,10 +88,9 @@ with onglet1:
     elec_evol = (total[(2025, "Électricité")] / total[(2018, "Électricité")] - 1) * 100
 
     k1, k2, k3 = st.columns(3)
-    k1.markdown(f'<div class="kpi" style="background:#0A1A33"><div class="valeur">{total[2025].sum():.0f} TWh</div><div class="libelle">consommés en 2025</div></div>', unsafe_allow_html=True)
-    k2.markdown(f'<div class="kpi" style="background:#1E63E9"><div class="valeur">{gaz_evol:+.0f} %</div><div class="libelle">de gaz depuis 2018</div></div>', unsafe_allow_html=True)
-    k3.markdown(f'<div class="kpi" style="background:#F28C28"><div class="valeur">{elec_evol:+.0f} %</div><div class="libelle">d\'électricité depuis 2018</div></div>', unsafe_allow_html=True)
-
+    k1.markdown(f'<div class="kpi"><div class="valeur">{total[2025].sum():.0f} TWh</div><div class="libelle">consommés en 2025</div></div>', unsafe_allow_html=True)
+    k2.markdown(f'<div class="kpi"><div class="valeur">{gaz_evol:+.0f} %</div><div class="libelle">de gaz depuis 2018</div></div>', unsafe_allow_html=True)
+    k3.markdown(f'<div class="kpi"><div class="valeur">{elec_evol:+.0f} %</div><div class="libelle">d\'électricité depuis 2018</div></div>', unsafe_allow_html=True)
     st.write("")  # petit espace
 
     # La question dans un encadré bleu nuit
