@@ -38,7 +38,7 @@ pop = df.groupby("code_dep")["habitants"].max()
 # Avant 2018, les secteurs étaient comptés autrement, donc je garde 2018-2025
 df = df[df["annee"] >= 2018]
 
-st.title("Electricité et gaz en France")
+st.title("Énergie : la France a-t-elle changé ses habitudes ?")
 st.caption("Source : Agence ORE, publié sur data.gouv.fr. Données de 2018 à 2025.")
 
 #filtres et onglets
@@ -55,39 +55,57 @@ onglet1, onglet2, onglet3, onglet4, onglet5 = st.tabs(["Introduction","Les anné
 #PERSONNALISATION DES ONGLETS
 
 #onglet 1: intro
-#Onglet 1 : Contexte
 with onglet1:
-    # Phrase d'accroche
-    st.subheader("En sept ans, la France a réduit sa consommation de gaz d'un quart. Mais qui a vraiment baissé, et où ?")
-    st.markdown(
-        "Le prix de l'énergie, le chauffage, les usines, le climat : tout ça se retrouve dans "
-        "les factures d'électricité et de gaz. En regardant les chiffres de près, on découvre "
-        "que la France ne consomme pas l'énergie de la même façon d'une année à l'autre, d'un "
-        "secteur à l'autre, ni d'un département à l'autre."
-    )
+    # --- Haut de page : texte à gauche, image à droite ---
+    col_texte, col_image = st.columns([3, 2], gap="large", vertical_alignment="center")
 
-    # Description des données
-    st.subheader("Les données")
+    with col_texte:
+        st.markdown("### Moins de gaz, des besoins en électricité qui évoluent, des territoires aux consommations très différentes… Que s'est-il passé dans nos habitudes énergétiques depuis 2018 ?")
+        st.markdown("En sept ans, la consommation de gaz en France a diminué d'environ **un quart**. Mais cette évolution cache des réalités bien différentes selon les secteurs d'activité et les départements.")
+
+        # 3 chiffres clés calculés à partir des données
+        total = df.groupby(["annee", "filiere"])["conso_mwh"].sum() / 1_000_000
+        gaz_evol = (total[(2025, "Gaz")] / total[(2018, "Gaz")] - 1) * 100
+        elec_evol = (total[(2025, "Électricité")] / total[(2018, "Électricité")] - 1) * 100
+
+        k1, k2, k3 = st.columns(3)
+        k1.metric("Consommation en 2025", f"{total[2025].sum():.0f} TWh")
+        k2.metric("Gaz depuis 2018", f"{gaz_evol:+.0f} %")
+        k3.metric("Électricité depuis 2018", f"{elec_evol:+.0f} %")
+
+    with col_image:
+        st.image("assets/energie.jpg", width="stretch")
+
+    st.write("")  # petit espace
+
+    # --- La question ---
+    st.info("**La question :** Comment la consommation énergétique varie-t-elle selon les territoires, les secteurs d'activité et les années ?")
+    st.markdown("À travers ce tableau de bord, découvrez les grandes évolutions de la consommation énergétique française et les différences qui se dessinent entre les territoires.")
+
+    # --- Le plan, en 3 cartes ---
+    st.markdown("### Ce que révèlent les données")
+    c1, c2, c3 = st.columns(3)
+    with c1.container(border=True):
+        st.markdown("**1. L'évolution dans le temps**")
+        st.write("Découvrez comment les consommations d'électricité et de gaz ont évolué entre 2018 et 2025.")
+    with c2.container(border=True):
+        st.markdown("**2. Les secteurs d'activité**")
+        st.write("Découvrez la place du résidentiel, du tertiaire, de l'industrie et de l'agriculture dans la consommation énergétique.")
+    with c3.container(border=True):
+        st.markdown("**3. Les disparités territoriales**")
+        st.write("Identifiez les départements les plus consommateurs et découvrez les différences entre les territoires.")
+
+    # --- Repères sur les données ---
+    st.markdown("### Quelques repères sur les données")
     st.markdown("""
-- **Source :** l'Agence ORE, qui regroupe les gestionnaires des réseaux d'électricité et de gaz (Enedis, RTE, GRDF...).
-- **Contenu :** la consommation annuelle en MWh, par département, par énergie (électricité ou gaz) et par secteur (industrie, résidentiel, tertiaire, agriculture).
-- **Période :** de 2018 à 2025. Avant 2018, les professionnels étaient comptés avec les particuliers, donc on ne peut pas comparer.
-- **Attention :** les chiffres ne sont pas corrigés de la météo. Un hiver doux fait baisser le gaz sans que les gens aient changé leurs habitudes.
+Les données proviennent de l'**Agence ORE** et présentent les consommations annuelles en MWh, par département, par énergie et par secteur d'activité.
+
+La période étudiée s'étend de **2018 à 2025**. Les données antérieures à 2018 ne sont pas comparables, car les professionnels étaient alors regroupés avec les particuliers.
 """)
+    st.warning("**À noter :** les consommations ne sont pas corrigées des variations météorologiques. Les conditions climatiques peuvent donc influencer les évolutions observées.")
 
-    # Problématique
-    st.subheader("La question")
-    st.info("Comment la consommation énergétique varie-t-elle selon les territoires, les secteurs d'activité et les années ?")
-
-    # Plan
-    st.subheader("Le plan")
-    st.markdown("""
-1. **Les années :** est-ce qu'on consomme moins qu'avant, et depuis quand ?
-2. **Les secteurs :** qui consomme le plus entre les logements, les entreprises et l'industrie ?
-3. **Les territoires :** où consomme-t-on le plus, et pourquoi ?
-
-Utilise les filtres à gauche pour choisir l'énergie et l'année.
-""")
+    # --- Bonne lecture ---
+    st.success("**Bonne lecture !** Utilisez les filtres à gauche pour choisir une énergie et une année, puis parcourez les graphiques et leurs interprétations pour découvrir ce que nous apprennent les données sur la consommation énergétique en France.")
 
     
  #Onglet 2 : Années
