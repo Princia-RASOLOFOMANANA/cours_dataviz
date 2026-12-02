@@ -71,3 +71,35 @@ with onglet2:
 
     st.markdown("**Ce que je vois :** ÉCRIS ICI AVEC TES MOTS")
     st.info("**Qu'est-ce qu'on peut en déduire ?** ÉCRIS ICI")
+
+#onglet 3 : Secteurs
+with onglet3:
+    st.subheader("Qui consomme le plus ?")
+
+    # 1) Consommation par secteur pour l'année choisie
+    secteurs = d[(d["annee"] == annee) & (d["secteur"] != "Inconnu")]
+    par_secteur = secteurs.groupby(["secteur", "filiere"], as_index=False)["conso_mwh"].sum()
+    par_secteur["TWh"] = par_secteur["conso_mwh"] / 1_000_000
+
+    fig = px.bar(par_secteur, x="TWh", y="secteur", color="filiere", orientation="h",
+                 barmode="group", color_discrete_map=COULEURS, text_auto=".0f",
+                 title=f"Consommation par secteur en {annee} (TWh)",
+                 labels={"TWh": "Consommation (TWh)", "secteur": "", "filiere": "Énergie"})
+    fig.update_yaxes(categoryorder="total ascending")  # barres triées
+    st.plotly_chart(fig, width="stretch")
+
+    # 2) Évolution de chaque secteur depuis 2018, en %
+    debut = d[d["annee"] == 2018].groupby("secteur")["conso_mwh"].sum()
+    fin = d[d["annee"] == annee].groupby("secteur")["conso_mwh"].sum()
+    evol = ((fin / debut - 1) * 100).drop("Inconnu", errors="ignore")
+    evol = evol.reset_index(name="evolution").sort_values("evolution")
+
+    fig = px.bar(evol, x="evolution", y="secteur", orientation="h", text_auto=".0f",
+                 color_discrete_sequence=["#555555"],
+                 title=f"Évolution de la consommation entre 2018 et {annee} (%)",
+                 labels={"evolution": "Évolution (%)", "secteur": ""})
+    fig.add_vline(x=0, line_color="black")  # ligne du zéro
+    st.plotly_chart(fig, width="stretch")
+
+    st.markdown("**Ce que je vois :** ÉCRIS ICI")
+    st.info("**Qu'est-ce qu'on peut en déduire ?** ÉCRIS ICI")
