@@ -276,15 +276,17 @@ with onglet4:
 with onglet5:
     st.subheader("Ce que je retiens")
     st.markdown("""
-- **Les années :** ÉCRIS ICI
-- **Les secteurs :** ÉCRIS ICI
-- **Les territoires :** ÉCRIS ICI
+- **La consommation énergétique varie de manière différente selon les trois critères étudiés. 
+Dans le temps, le gaz connaît une baisse importante depuis 2018, alors que l'électricité reste relativement stable. 
+Selon les secteurs d'activité, l'industrie est la plus consommatrice de gaz, tandis que le résidentiel et le tertiaire utilisent davantage d'électricité. 
+Selon les territoires, les niveaux de consommation par habitant sont inégaux : certains départements, comme la Seine-Maritime, 
+affichent des valeurs bien supérieures à d'autres.
 """)
     st.subheader("Ce que je proposerais")
-    st.markdown("1. ...\n2. ...\n3. ...")
-    st.subheader("Limites")
-    st.markdown("- Les données ne sont pas corrigées de la météo.\n- La population est celle de 2025.")
-
+    st.markdown("1. Développer les économies d'énergie dans les secteurs les plus consommateurs, en accompagnant les industries dans la modernisation de leurs équipements et la réduction de leur consommation de gaz." \
+    "\n2. Encourager une consommation plus responsable dans les logements et les bâtiments tertiaires, grâce à une meilleure isolation, à des équipements économes en énergie et à une sensibilisation aux gestes du quotidien." \
+    "\n3. Adapter les politiques énergétiques aux réalités des territoires, en étudiant les départements où la consommation par habitant est élevée pour identifier les besoins et mettre en place des actions adaptées.")
+    
 # Pied de page avec le logo de la source
 st.divider()
 c1, c2 = st.columns([1, 6])
