@@ -38,7 +38,7 @@ pop = df.groupby("code_dep")["habitants"].max()
 # Avant 2018, les secteurs étaient comptés autrement, donc je garde 2018-2025
 df = df[df["annee"] >= 2018]
 
-st.title("Comment la consommation énergétique varie-t-elle selon les territoires, les secteurs d'activité et les années ?")
+st.title("Electricité et gaz en France")
 st.caption("Source : Agence ORE, publié sur data.gouv.fr. Données de 2018 à 2025.")
 
 #filtres et onglets
