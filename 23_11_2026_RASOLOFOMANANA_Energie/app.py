@@ -219,4 +219,5 @@ with onglet5:
 st.divider()
 c1, c2 = st.columns([1, 6])
 c1.image("assets/logo_ore.svg", width=80)
-c2.markdown("Données : [Agence ORE sur data.gouv.fr](https://www.data.gouv.fr/datasets/consommation-annuelle-delectricite-et-gaz-par-departement), Licence Ouverte Etalab 2.0")
+c2.markdown("Source des données : [Agence ORE sur data.gouv.fr](https://www.data.gouv.fr/datasets/consommation-annuelle-delectricite-et-gaz-par-departement), Licence Ouverte Etalab 2.0")
+c2.markdown("Pensé et développé par Princia RASOLOFOMANANA")
