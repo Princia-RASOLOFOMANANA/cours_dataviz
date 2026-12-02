@@ -6,9 +6,26 @@ import streamlit as st
 # Réglages de la page : titre de l'onglet et pleine largeur
 st.set_page_config(page_title="Électricité et gaz en France", layout="wide")
 
-# Mes couleurs : jaune = électricité, bleu = gaz
-COULEURS = {"Électricité": "#F2A900", "Gaz": "#1D5FD1"}
+# Mon style : onglets centrés, cartes de chiffres, encadré de la question
+st.markdown("""
+<style>
+/* Onglets centrés et en gras */
+.stTabs [role="tablist"] { justify-content: center; gap: 2rem; }
+.stTabs [data-testid="stTab"] p { font-weight: 700; font-size: 1.1rem; }
 
+/* Cartes des chiffres clés */
+.kpi { border-radius: 14px; padding: 1.2rem; text-align: center; color: white; }
+.kpi .valeur { font-size: 2.4rem; font-weight: 800; line-height: 1.1; }
+.kpi .libelle { font-size: 1rem; opacity: 0.9; margin-top: .3rem; }
+
+/* Encadré de la question */
+.question { background: #0A1A33; color: white; border-left: 8px solid #F28C28;
+            border-radius: 10px; padding: 1.2rem 1.5rem; font-size: 1.15rem; }
+</style>
+""", unsafe_allow_html=True)
+
+# Mes couleurs : jaune = électricité, bleu = gaz
+COULEURS = {"Électricité": "#F28C28", "Gaz": "#1E63E9"}
 
 # @st.cache_data : le CSV n'est lu qu'une fois, pas à chaque clic
 @st.cache_data
@@ -55,30 +72,30 @@ onglet1, onglet2, onglet3, onglet4, onglet5 = st.tabs(["Introduction","Evolution
 
 #onglet 1: intro
 with onglet1:
-    # --- Haut de page : texte à gauche, image à droite ---
-    col_texte, col_image = st.columns([3, 2], gap="large", vertical_alignment="center")
+        # Texte à gauche, image à droite, alignés en haut
+    col_texte, col_image = st.columns([3, 2], gap="large", vertical_alignment="top")
 
     with col_texte:
         st.markdown("### Moins de gaz, des besoins en électricité qui évoluent, des territoires aux consommations très différentes… Que s'est-il passé dans nos habitudes énergétiques depuis 2018 ?")
         st.markdown("En sept ans, la consommation de gaz en France a diminué d'environ **un quart**. Mais cette évolution cache des réalités bien différentes selon les secteurs d'activité et les départements.")
 
-        # 3 chiffres clés calculés à partir des données
-        total = df.groupby(["annee", "filiere"])["conso_mwh"].sum() / 1_000_000
-        gaz_evol = (total[(2025, "Gaz")] / total[(2018, "Gaz")] - 1) * 100
-        elec_evol = (total[(2025, "Électricité")] / total[(2018, "Électricité")] - 1) * 100
-
-        k1, k2, k3 = st.columns(3)
-        k1.metric("Consommation en 2025", f"{total[2025].sum():.0f} TWh")
-        k2.metric("Gaz depuis 2018", f"{gaz_evol:+.0f} %")
-        k3.metric("Électricité depuis 2018", f"{elec_evol:+.0f} %")
-
     with col_image:
         st.image("assets/energie.jpg", width="stretch")
 
+    # 3 chiffres clés, sur toute la largeur, dans des cartes de couleur
+    total = df.groupby(["annee", "filiere"])["conso_mwh"].sum() / 1_000_000
+    gaz_evol = (total[(2025, "Gaz")] / total[(2018, "Gaz")] - 1) * 100
+    elec_evol = (total[(2025, "Électricité")] / total[(2018, "Électricité")] - 1) * 100
+
+    k1, k2, k3 = st.columns(3)
+    k1.markdown(f'<div class="kpi" style="background:#0A1A33"><div class="valeur">{total[2025].sum():.0f} TWh</div><div class="libelle">consommés en 2025</div></div>', unsafe_allow_html=True)
+    k2.markdown(f'<div class="kpi" style="background:#1E63E9"><div class="valeur">{gaz_evol:+.0f} %</div><div class="libelle">de gaz depuis 2018</div></div>', unsafe_allow_html=True)
+    k3.markdown(f'<div class="kpi" style="background:#F28C28"><div class="valeur">{elec_evol:+.0f} %</div><div class="libelle">d\'électricité depuis 2018</div></div>', unsafe_allow_html=True)
+
     st.write("")  # petit espace
 
-    # --- La question ---
-    st.info("**Posons nous cette question :** Comment la consommation énergétique varie-t-elle selon les territoires, les secteurs d'activité et les années ?")
+    # La question dans un encadré bleu nuit
+    st.markdown('<div class="question"><b>Posons-nous cette question :</b> Comment la consommation énergétique varie-t-elle selon les territoires, les secteurs d\'activité et les années ?</div>', unsafe_allow_html=True)
     st.markdown("Dans cet espace de découverte, explorez les grandes évolutions de la consommation énergétique française et les différences qui se dessinent entre les territoires.")
 
     # --- Le plan, en 3 cartes ---
