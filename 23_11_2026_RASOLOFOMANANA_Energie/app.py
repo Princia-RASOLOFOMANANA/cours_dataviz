@@ -39,7 +39,6 @@ pop = df.groupby("code_dep")["habitants"].max()
 df = df[df["annee"] >= 2018]
 
 st.title("Énergie : la France a-t-elle changé ses habitudes ?")
-st.caption("Source : Agence ORE, publié sur data.gouv.fr. Données de 2018 à 2025.")
 
 #filtres et onglets
 st.sidebar.header("Filtres")
