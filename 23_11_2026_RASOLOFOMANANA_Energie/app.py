@@ -103,3 +103,47 @@ with onglet3:
 
     st.markdown("**Ce que je vois :** ÉCRIS ICI")
     st.info("**Qu'est-ce qu'on peut en déduire ?** ÉCRIS ICI")
+
+
+#onglet 4 : Territoires
+with onglet4:
+    st.subheader("Où consomme-t-on le plus ?")
+
+    with open("data/departements.geojson", encoding="utf-8") as f:
+        geo = json.load(f)
+
+    # Consommation par département, divisée par le nombre d'habitants
+    dep = d[d["annee"] == annee].groupby(["code_dep", "departement"], as_index=False)["conso_mwh"].sum()
+    dep["habitants"] = dep["code_dep"].map(pop)
+    dep["mwh_par_hab"] = dep["conso_mwh"] / dep["habitants"]
+
+    # Couleur de la carte selon l'énergie choisie
+    if filieres == ["Gaz"]:
+        palette = "Blues"
+    elif filieres == ["Électricité"]:
+        palette = "YlOrBr"
+    else:
+        palette = "Purples"
+
+    col1, col2 = st.columns(2)
+    with col1:
+        fig = px.choropleth(dep, geojson=geo, locations="code_dep", featureidkey="properties.code",
+                            color="mwh_par_hab", hover_name="departement",
+                            color_continuous_scale=palette,
+                            range_color=(0, dep["mwh_par_hab"].quantile(0.95)),
+                            labels={"mwh_par_hab": "MWh / habitant"},
+                            title=f"Consommation par habitant en {annee}")
+        fig.update_geos(fitbounds="locations", visible=False)
+        st.plotly_chart(fig, width="stretch")
+        st.caption("Échelle plafonnée pour que la Seine-Maritime n'écrase pas toutes les couleurs.")
+    with col2:
+        top10 = dep.nlargest(10, "mwh_par_hab")
+        fig = px.bar(top10, x="mwh_par_hab", y="departement", orientation="h", text_auto=".1f",
+                     color_discrete_sequence=["#555555"],
+                     title="Les 10 départements qui consomment le plus par habitant",
+                     labels={"mwh_par_hab": "MWh / habitant", "departement": ""})
+        fig.update_yaxes(categoryorder="total ascending")
+        st.plotly_chart(fig, width="stretch")
+
+    st.markdown("**Ce que je vois :** ÉCRIS ICI")
+    st.info("**Qu'est-ce qu'on peut en déduire ?** ÉCRIS ICI")
