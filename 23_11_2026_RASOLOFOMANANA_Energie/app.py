@@ -53,6 +53,43 @@ onglet1, onglet2, onglet3, onglet4, onglet5 = st.tabs(["Introduction","Les anné
 
 
 #PERSONNALISATION DES ONGLETS
+
+#onglet 1: intro
+#Onglet 1 : Contexte
+with onglet1:
+    # Phrase d'accroche
+    st.subheader("En sept ans, la France a réduit sa consommation de gaz d'un quart. Mais qui a vraiment baissé, et où ?")
+    st.markdown(
+        "Le prix de l'énergie, le chauffage, les usines, le climat : tout ça se retrouve dans "
+        "les factures d'électricité et de gaz. En regardant les chiffres de près, on découvre "
+        "que la France ne consomme pas l'énergie de la même façon d'une année à l'autre, d'un "
+        "secteur à l'autre, ni d'un département à l'autre."
+    )
+
+    # Description des données
+    st.subheader("Les données")
+    st.markdown("""
+- **Source :** l'Agence ORE, qui regroupe les gestionnaires des réseaux d'électricité et de gaz (Enedis, RTE, GRDF...).
+- **Contenu :** la consommation annuelle en MWh, par département, par énergie (électricité ou gaz) et par secteur (industrie, résidentiel, tertiaire, agriculture).
+- **Période :** de 2018 à 2025. Avant 2018, les professionnels étaient comptés avec les particuliers, donc on ne peut pas comparer.
+- **Attention :** les chiffres ne sont pas corrigés de la météo. Un hiver doux fait baisser le gaz sans que les gens aient changé leurs habitudes.
+""")
+
+    # Problématique
+    st.subheader("La question")
+    st.info("Comment la consommation énergétique varie-t-elle selon les territoires, les secteurs d'activité et les années ?")
+
+    # Plan
+    st.subheader("Le plan")
+    st.markdown("""
+1. **Les années :** est-ce qu'on consomme moins qu'avant, et depuis quand ?
+2. **Les secteurs :** qui consomme le plus entre les logements, les entreprises et l'industrie ?
+3. **Les territoires :** où consomme-t-on le plus, et pourquoi ?
+
+Utilise les filtres à gauche pour choisir l'énergie et l'année.
+""")
+
+    
  #Onglet 2 : Années
 with onglet2:
     st.subheader("Est-ce qu'on consomme moins qu'avant ?")
