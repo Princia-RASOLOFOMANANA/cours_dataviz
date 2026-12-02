@@ -140,8 +140,18 @@ with onglet2:
     fig.add_vline(x=2022, line_dash="dot", annotation_text="Crise de l'énergie")
     st.plotly_chart(fig, width="stretch")
 
-    st.markdown("**Ce que je vois :** ÉCRIS ICI AVEC TES MOTS")
-    st.info("**Qu'est-ce qu'on peut en déduire ?** ÉCRIS ICI")
+    st.markdown("**Ce que je vois :** On observe que la consommation de gaz, initialement supérieure à celle de l'électricité, connaît plusieurs fluctuations jusqu'en 2021, " \
+        "avant d'amorcer une baisse importante à partir de 2022, " \
+        "notamment après la crise énergétique. " \
+        "Elle passe ainsi d'environ 470 TWh en 2018 à 350 TWh en 2025. " \
+        "À l'inverse, la consommation d'électricité reste relativement stable sur l'ensemble de la période, malgré une légère diminution à partir de 2022, " \
+        "avant de se maintenir autour de 400 TWh")
+    st.info("**Qu'est-ce qu'on peut en déduire ?** La consommation d'énergie en France n'évolue pas " \
+        "de la même manière selon le type d'énergie. " \
+        "Le gaz connaît une forte baisse, " \
+        "tandis que l'électricité reste globalement stable. " \
+        "Cela montre que la diminution de la consommation énergétique concerne surtout le gaz.")
+    
 
 #onglet 3 : Secteurs
 with onglet3:
@@ -172,8 +182,17 @@ with onglet3:
     fig.add_vline(x=0, line_color="black")  # ligne du zéro
     st.plotly_chart(fig, width="stretch")
 
-    st.markdown("**Ce que je vois :** ÉCRIS ICI")
-    st.info("**Qu'est-ce qu'on peut en déduire ?** ÉCRIS ICI")
+    st.markdown("**Ce que je vois :** On observe que la consommation de gaz, initialement supérieure à celle de l'électricité, connaît plusieurs fluctuations jusqu'en 2021, " \
+    "avant d'amorcer une baisse importante à partir de 2022, " \
+    "notamment après la crise énergétique. " \
+    "Elle passe ainsi d'environ 470 TWh en 2018 à 350 TWh en 2025. " \
+    "À l'inverse, la consommation d'électricité reste relativement stable sur l'ensemble de la période, malgré une légère diminution à partir de 2022, " \
+    "avant de se maintenir autour de 400 TWh")
+    st.info("**Qu'est-ce qu'on peut en déduire ?** La consommation d'énergie en France n'évolue pas " \
+    "de la même manière selon le type d'énergie. " \
+    "Le gaz connaît une forte baisse, " \
+    "tandis que l'électricité reste globalement stable. " \
+    "Cela montre que la diminution de la consommation énergétique concerne surtout le gaz.")
 
 
 #onglet 4 : Territoires
@@ -216,8 +235,17 @@ with onglet4:
         fig.update_yaxes(categoryorder="total ascending")
         st.plotly_chart(fig, width="stretch")
 
-    st.markdown("**Ce que je vois :** ÉCRIS ICI")
-    st.info("**Qu'est-ce qu'on peut en déduire ?** ÉCRIS ICI")
+    st.markdown("**Ce que je vois :** On observe que la consommation de gaz, initialement supérieure à celle de l'électricité, connaît plusieurs fluctuations jusqu'en 2021, " \
+    "avant d'amorcer une baisse importante à partir de 2022, " \
+    "notamment après la crise énergétique. " \
+    "Elle passe ainsi d'environ 470 TWh en 2018 à 350 TWh en 2025. " \
+    "À l'inverse, la consommation d'électricité reste relativement stable sur l'ensemble de la période, malgré une légère diminution à partir de 2022, " \
+    "avant de se maintenir autour de 400 TWh")
+    st.info("**Qu'est-ce qu'on peut en déduire ?** La consommation d'énergie en France n'évolue pas " \
+    "de la même manière selon le type d'énergie. " \
+    "Le gaz connaît une forte baisse, " \
+    "tandis que l'électricité reste globalement stable. " \
+    "Cela montre que la diminution de la consommation énergétique concerne surtout le gaz.")
 
 #onglet 5 : conclusion
 with onglet5:
