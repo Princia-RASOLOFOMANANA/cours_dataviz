@@ -18,6 +18,12 @@ st.markdown("""
 .kpi .valeur { font-size: 2.4rem; font-weight: 800; line-height: 1.1; }
 .kpi .libelle { font-size: 1rem; opacity: 0.9; margin-top: .3rem; }
 
+/* Encadrés : même forme, couleurs différentes, pas de barre à gauche */
+.encadre { border-radius: 12px; padding: 1.2rem 1.5rem; font-size: 1.1rem; margin: .8rem 0; }
+.question { background: linear-gradient(90deg, #1E63E9, #0A1A33); color: white;
+            text-align: center; font-size: 1.2rem; }
+.note { background: #F28C28; color: #0A1A33; }
+.lecture { background: #0A1A33; color: white; }
 
 </style>
 """, unsafe_allow_html=True)
@@ -92,7 +98,7 @@ with onglet1:
     st.write("")  # petit espace
 
     # La question dans un encadré bleu nuit
-    st.markdown('<div class="question"><b>Posons-nous cette question :</b> Comment la consommation énergétique varie-t-elle selon les territoires, les secteurs d\'activité et les années ?</div>', unsafe_allow_html=True)
+    st.markdown('<div class="encadre question"><b>Posons-nous cette question :</b> Comment la consommation énergétique varie-t-elle selon les territoires, les secteurs d\'activité et les années ?</div>', unsafe_allow_html=True)
     st.markdown("Dans cet espace de découverte, explorez les grandes évolutions de la consommation énergétique française et les différences qui se dessinent entre les territoires.")
 
     # --- Le plan, en 3 cartes ---
@@ -115,11 +121,10 @@ Les données proviennent de l'**Agence ORE** et présentent les consommations an
 
 La période étudiée s'étend de **2018 à 2025**. Les données antérieures à 2018 ne sont pas comparables, car les professionnels étaient alors regroupés avec les particuliers.
 """)
-    st.warning("**À noter :** les consommations ne sont pas corrigées des variations météorologiques. Les conditions climatiques peuvent donc influencer les évolutions observées.")
+    st.markdown('<div class="encadre note"><b>À noter :</b> les consommations ne sont pas corrigées des variations météorologiques. Les conditions climatiques peuvent donc influencer les évolutions observées.</div>', unsafe_allow_html=True)
 
     # --- Bonne lecture ---
-    st.success("**Bonne lecture !** Utilisez les filtres à gauche pour choisir une énergie et une année, puis parcourez les graphiques et leurs interprétations pour découvrir ce que nous apprennent les données sur la consommation énergétique en France.")
-
+    st.markdown('<div class="encadre lecture"><b>Bonne lecture !</b> Utilisez les filtres à gauche pour choisir une énergie et une année, puis parcourez les graphiques et leurs interprétations pour découvrir ce que nous apprennent les données sur la consommation énergétique en France.</div>', unsafe_allow_html=True)
     
  #Onglet 2 : Années
 with onglet2:
