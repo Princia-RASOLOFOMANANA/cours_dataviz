@@ -147,3 +147,22 @@ with onglet4:
 
     st.markdown("**Ce que je vois :** ÉCRIS ICI")
     st.info("**Qu'est-ce qu'on peut en déduire ?** ÉCRIS ICI")
+
+#onglet 5 : conclusion
+with onglet5:
+    st.subheader("Ce que je retiens")
+    st.markdown("""
+- **Les années :** ÉCRIS ICI
+- **Les secteurs :** ÉCRIS ICI
+- **Les territoires :** ÉCRIS ICI
+""")
+    st.subheader("Ce que je proposerais")
+    st.markdown("1. ...\n2. ...\n3. ...")
+    st.subheader("Limites")
+    st.markdown("- Les données ne sont pas corrigées de la météo.\n- La population est celle de 2025.")
+
+# Pied de page avec le logo de la source
+st.divider()
+c1, c2 = st.columns([1, 6])
+c1.image("assets/logo_ore.svg", width=80)
+c2.markdown("Données : [Agence ORE sur data.gouv.fr](https://www.data.gouv.fr/datasets/consommation-annuelle-delectricite-et-gaz-par-departement), Licence Ouverte Etalab 2.0")
