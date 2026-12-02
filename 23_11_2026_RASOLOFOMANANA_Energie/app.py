@@ -124,7 +124,7 @@ La période étudiée s'étend de **2018 à 2025**. Les données antérieures à
     st.markdown('<b>À noter :</b> les consommations ne sont pas corrigées des variations météorologiques. Les conditions climatiques peuvent donc influencer les évolutions observées.', unsafe_allow_html=True)
 
     # --- Bonne lecture ---
-    st.markdown('<b>Bonne lecture !</b> Utilisez les filtres à gauche pour choisir une énergie et une année, puis parcourez les graphiques et leurs interprétations pour découvrir ce que nous apprennent les données sur la consommation énergétique en France.', unsafe_allow_html=True)
+    st.markdown('<b>Bonne visite !</b>', unsafe_allow_html=True)
     
  #Onglet 2 : Années
 with onglet2:
