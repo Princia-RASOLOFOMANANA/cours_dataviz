@@ -23,6 +23,8 @@ st.markdown("""
 .question { background: linear-gradient(90deg, #1E63E9, #0A1A33); color: white;
             text-align: center; font-size: 1.2rem; }
 
+/* Texte d'analyse justifié (bien carré) */
+.analyse { text-align: justify; font-size: 1.05rem; line-height: 1.7; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -132,7 +134,7 @@ with onglet2:
     par_an = d.groupby(["annee", "filiere"], as_index=False)["conso_mwh"].sum()
     par_an["TWh"] = par_an["conso_mwh"] / 1_000_000
 
-    # Deux colonnes : graphique à gauche (plus large), texte à droite
+    # Graphique à gauche, "Ce que je vois" à droite, centré en hauteur
     col_graph, col_texte = st.columns([3, 2], gap="large", vertical_alignment="center")
 
     with col_graph:
@@ -145,15 +147,21 @@ with onglet2:
         st.plotly_chart(fig, width="stretch")
 
     with col_texte:
-        st.markdown("**Ce que je vois :** On observe que la consommation de gaz, initialement supérieure à celle de l'électricité, connaît plusieurs fluctuations jusqu'en 2021, " \
-            "avant d'amorcer une baisse importante à partir de 2022, " \
-            "notamment après la crise énergétique. " \
-            "Elle passe ainsi d'environ 470 TWh en 2018 à 350 TWh en 2025. " \
-            "À l'inverse, la consommation d'électricité reste relativement stable sur l'ensemble de la période, malgré une légère diminution à partir de 2022, " \
-            "avant de se maintenir autour de 400 TWh")
-        st.markdown('<div class="encadre lecture"><b>Déduction :</b> La consommation d\'énergie en France n\'évolue pas de la même manière ' \
-        'selon le type d\'énergie. Le gaz connaît une forte baisse, tandis que l\'électricité reste ' \
-        'globalement stable. Cela montre que la diminution de la consommation énergétique concerne surtout le gaz.</div>', unsafe_allow_html=True)
+        st.markdown("#### Ce que je vois")
+        st.markdown('<div class="analyse">On observe que la consommation de gaz, initialement supérieure à celle de '
+                    'l\'électricité, connaît plusieurs fluctuations jusqu\'en 2021, avant d\'amorcer une baisse '
+                    'importante à partir de 2022, notamment après la crise énergétique. Elle passe ainsi d\'environ '
+                    '470 TWh en 2018 à 350 TWh en 2025. À l\'inverse, la consommation d\'électricité reste '
+                    'relativement stable sur l\'ensemble de la période, malgré une légère diminution à partir de '
+                    '2022, avant de se maintenir autour de 400 TWh.</div>', unsafe_allow_html=True)
+
+    # Déduction en dessous, sur toute la largeur, encadrée
+    st.markdown('<div class="encadre lecture"><b>Déduction :</b> La consommation d\'énergie en France '
+                'n\'évolue pas de la même manière selon le type d\'énergie. Le gaz connaît une forte baisse, '
+                'tandis que l\'électricité reste globalement stable. Cela montre que la diminution de la '
+                'consommation énergétique concerne surtout le gaz.</div>', unsafe_allow_html=True)
+
+
 #onglet 3 : Secteurs
 with onglet3:
     st.subheader("Qui consomme le plus ?")
