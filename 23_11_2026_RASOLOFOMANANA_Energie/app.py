@@ -18,9 +18,7 @@ st.markdown("""
 .kpi .valeur { font-size: 2.4rem; font-weight: 800; line-height: 1.1; }
 .kpi .libelle { font-size: 1rem; opacity: 0.9; margin-top: .3rem; }
 
-/* Encadré de la question */
-.question { background: #0A1A33; color: white; border-left: 8px solid #F28C28;
-            border-radius: 10px; padding: 1.2rem 1.5rem; font-size: 1.15rem; }
+
 </style>
 """, unsafe_allow_html=True)
 
