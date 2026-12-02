@@ -48,7 +48,7 @@ annee = st.sidebar.slider("Année", 2018, 2025, 2025)
 # d = les données filtrées selon les choix de l'utilisateur
 d = df[df["filiere"].isin(filieres)]
 
-onglet1, onglet2, onglet3, onglet4, onglet5 = st.tabs(["Introduction","Les années", "Les secteurs", "Les territoires", "Conclusion"])
+onglet1, onglet2, onglet3, onglet4, onglet5 = st.tabs(["Introduction","Evolution dans le temps", "Secteurs d'activité", "Disparités territoriales", "Conclusion"])
 
 
 #PERSONNALISATION DES ONGLETS
