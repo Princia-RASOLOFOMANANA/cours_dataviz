@@ -14,7 +14,7 @@ st.markdown("""
 .stTabs [data-testid="stTab"] p { font-weight: 700; font-size: 1.1rem; }
 
 /* Cartes des chiffres clés */
-.kpi { background: #0A1A33; border-radius: 14px; padding: 1.2rem; text-align: center; color: white; }
+.kpi { background: #1E63E9; border-radius: 14px; padding: 1.2rem; text-align: center; color: white; }
 .kpi .valeur { font-size: 2.4rem; font-weight: 800; line-height: 1.1; }
 .kpi .libelle { font-size: 1rem; opacity: 0.9; margin-top: .3rem; }
 
