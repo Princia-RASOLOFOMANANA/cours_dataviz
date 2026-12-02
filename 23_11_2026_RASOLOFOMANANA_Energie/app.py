@@ -50,3 +50,24 @@ annee = st.sidebar.slider("Année", 2018, 2025, 2025)
 d = df[df["filiere"].isin(filieres)]
 
 onglet1, onglet2, onglet3, onglet4, onglet5 = st.tabs(["Introduction","Les années", "Les secteurs", "Les territoires", "Conclusion"])
+
+
+#PERSONNALISATION DES ONGLETS
+ #Onglet 2 : Années
+with onglet1:
+    st.subheader("Est-ce qu'on consomme moins qu'avant ?")
+
+    # Total par année et par énergie, en TWh (1 TWh = 1 million de MWh)
+    par_an = d.groupby(["annee", "filiere"], as_index=False)["conso_mwh"].sum()
+    par_an["TWh"] = par_an["conso_mwh"] / 1_000_000
+
+    fig = px.line(par_an, x="annee", y="TWh", color="filiere", markers=True,
+                  color_discrete_map=COULEURS,
+                  title="Consommation d'électricité et de gaz par an (TWh)",
+                  labels={"annee": "Année", "TWh": "Consommation (TWh)", "filiere": "Énergie"})
+    fig.update_yaxes(rangemode="tozero")  # l'axe part de 0 pour ne pas exagérer la baisse
+    fig.add_vline(x=2022, line_dash="dot", annotation_text="Crise de l'énergie")
+    st.plotly_chart(fig, width="stretch")
+
+    st.markdown("**Ce que je vois :** ÉCRIS ICI AVEC TES MOTS")
+    st.info("**Qu'est-ce qu'on peut en déduire ?** ÉCRIS ICI")
