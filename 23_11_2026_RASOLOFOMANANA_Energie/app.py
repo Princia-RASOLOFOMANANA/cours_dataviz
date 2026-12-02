@@ -130,11 +130,11 @@ La période étudiée s'étend de **2018 à 2025**. Les données antérieures à
 with onglet2:
     st.subheader("Est-ce qu'on consomme moins qu'avant ?")
 
-    # Total par année et par énergie, en TWh (1 TWh = 1 million de MWh)
+    # Total par année et par énergie
     par_an = d.groupby(["annee", "filiere"], as_index=False)["conso_mwh"].sum()
     par_an["TWh"] = par_an["conso_mwh"] / 1_000_000
 
-    # Graphique à gauche, "Ce que je vois" à droite, centré en hauteur
+    # Graphique 
     col_graph, col_texte = st.columns([3, 2], gap="large", vertical_alignment="center")
 
     with col_graph:
@@ -142,7 +142,7 @@ with onglet2:
                       color_discrete_map=COULEURS,
                       title="Consommation d'électricité et de gaz par an (TWh)",
                       labels={"annee": "Année", "TWh": "Consommation (TWh)", "filiere": "Énergie"})
-        fig.update_yaxes(rangemode="tozero")  # l'axe part de 0 pour ne pas exagérer la baisse
+        fig.update_yaxes(rangemode="tozero")  
         fig.add_vline(x=2022, line_dash="dot", annotation_text="Crise de l'énergie")
         st.plotly_chart(fig, width="stretch")
 
@@ -155,7 +155,7 @@ with onglet2:
                     'relativement stable sur l\'ensemble de la période, malgré une légère diminution à partir de '
                     '2022, avant de se maintenir autour de 400 TWh.</div>', unsafe_allow_html=True)
 
-    # Déduction en dessous, sur toute la largeur, encadrée
+    # Déduction 
     st.markdown('<div class="encadre lecture"><b>Déduction :</b> La consommation d\'énergie en France '
                 'n\'évolue pas de la même manière selon le type d\'énergie. Le gaz connaît une forte baisse, '
                 'tandis que l\'électricité reste globalement stable. Cela montre que la diminution de la '
@@ -175,7 +175,7 @@ with onglet3:
                  barmode="group", color_discrete_map=COULEURS, text_auto=".0f",
                  title=f"Consommation par secteur en {annee} (TWh)",
                  labels={"TWh": "Consommation (TWh)", "secteur": "", "filiere": "Énergie"})
-    fig.update_yaxes(categoryorder="total ascending")  # barres triées
+    fig.update_yaxes(categoryorder="total ascending")  
     st.plotly_chart(fig, width="stretch")
 
     # 2) Évolution de chaque secteur depuis 2018, en %
@@ -188,20 +188,32 @@ with onglet3:
                  color_discrete_sequence=["#555555"],
                  title=f"Évolution de la consommation entre 2018 et {annee} (%)",
                  labels={"evolution": "Évolution (%)", "secteur": ""})
-    fig.add_vline(x=0, line_color="black")  # ligne du zéro
+    fig.add_vline(x=0, line_color="black")  
     st.plotly_chart(fig, width="stretch")
 
-    st.markdown("**Ce que je vois :** On observe que la consommation de gaz, initialement supérieure à celle de l'électricité, connaît plusieurs fluctuations jusqu'en 2021, " \
-    "avant d'amorcer une baisse importante à partir de 2022, " \
-    "notamment après la crise énergétique. " \
-    "Elle passe ainsi d'environ 470 TWh en 2018 à 350 TWh en 2025. " \
-    "À l'inverse, la consommation d'électricité reste relativement stable sur l'ensemble de la période, malgré une légère diminution à partir de 2022, " \
-    "avant de se maintenir autour de 400 TWh")
-    st.info("**Qu'est-ce qu'on peut en déduire ?** La consommation d'énergie en France n'évolue pas " \
-    "de la même manière selon le type d'énergie. " \
-    "Le gaz connaît une forte baisse, " \
-    "tandis que l'électricité reste globalement stable. " \
-    "Cela montre que la diminution de la consommation énergétique concerne surtout le gaz.")
+    st.markdown("**Ce que je vois :** graph 1: On observe que la consommation énergétique varie selon les secteurs " \
+    "d'activité et le type d'énergie utilisé. " \
+    "L'industrie consomme davantage de gaz (181 TWh) que d'électricité (105 TWh). " \
+    "À l'inverse, dans le secteur résidentiel, l'électricité (153 TWh) est plus consommée que le gaz (99 TWh). " \
+    "Le secteur tertiaire présente également une consommation d'électricité (137 TWh) " \
+    "supérieure à celle du gaz (67 TWh). Enfin, l'agriculture " \
+    "affiche les consommations les plus faibles pour les deux énergies." \
+    "Interprétation d'une valeur : Dans l'industrie, la consommation de gaz atteint 181 TWh, ce qui en fait " \
+    "le secteur qui utilise le plus cette énergie." \
+    "graph 2: Description et observation :On observe que la consommation énergétique diminue dans les quatre " \
+    "secteurs entre 2018 et 2025. L'industrie enregistre la baisse la plus " \
+    "importante, avec -18 %, suivie du résidentiel avec -16 %, du tertiaire " \
+    "avec -13 % et de l'agriculture avec -11 %. Les évolutions sont donc toutes" \
+    " négatives, mais leur importance varie selon les secteurs. Interprétation d'une valeur" \
+    "L'industrie enregistre une baisse de 18 % sur la période. " \
+    "Cela signifie que sa consommation énergétique a davantage diminué " \
+    "que celle des autres secteurs.")
+    st.info("**Qu'est-ce qu'on peut en déduire ?** On peut en déduire que la consommation énergétique diminue dans tous les secteurs, " \
+    "mais que les besoins restent différents selon les activités. " \
+    "L'industrie consomme davantage de gaz, tandis que le résidentiel et le tertiaire utilisent plus d'électricité. " \
+    "Malgré la baisse générale, l'industrie reste le secteur le plus consommateur de gaz. " \
+    "Ces différences montrent que la consommation " \
+    "d'énergie dépend principalement du type d'activité et de ses besoins.")
 
 
 #onglet 4 : Territoires
@@ -244,17 +256,21 @@ with onglet4:
         fig.update_yaxes(categoryorder="total ascending")
         st.plotly_chart(fig, width="stretch")
 
-    st.markdown("**Ce que je vois :** On observe que la consommation de gaz, initialement supérieure à celle de l'électricité, connaît plusieurs fluctuations jusqu'en 2021, " \
-    "avant d'amorcer une baisse importante à partir de 2022, " \
-    "notamment après la crise énergétique. " \
-    "Elle passe ainsi d'environ 470 TWh en 2018 à 350 TWh en 2025. " \
-    "À l'inverse, la consommation d'électricité reste relativement stable sur l'ensemble de la période, malgré une légère diminution à partir de 2022, " \
-    "avant de se maintenir autour de 400 TWh")
-    st.info("**Qu'est-ce qu'on peut en déduire ?** La consommation d'énergie en France n'évolue pas " \
-    "de la même manière selon le type d'énergie. " \
-    "Le gaz connaît une forte baisse, " \
-    "tandis que l'électricité reste globalement stable. " \
-    "Cela montre que la diminution de la consommation énergétique concerne surtout le gaz.")
+    st.markdown("**Ce que je vois :** Graph 1: On observe que la consommation énergétique par habitant varie " \
+    "selon les départements. La carte montre des niveaux de consommation " \
+    "différents sur le territoire français. Les zones les plus foncées " \
+    "correspondent aux départements où la consommation par habitant est " \
+    "la plus élevée, tandis que les zones plus claires indiquent une consommation plus faible." \
+    "Graph 2 : On observe que la Seine-Maritime occupe la première place avec 28,6 MWh par habitant. Le Haut-Rhin arrive " \
+    "en deuxième position avec 21,1 MWh, suivi du Jura (19,7 MWh) et de la Savoie (19,3 MWh). " \
+    "Les autres départements présentent des consommations comprises entre 16 et 17 MWh par habitant." \
+    "Interprétation d'une valeur : La consommation de la Seine-Maritime atteint 28,6 MWh par habitant, " \
+    "contre 16 MWh pour le Nord. Cela représente une différence importante entre les deux départements et " \
+    "montre que les besoins énergétiques ne sont pas les mêmes sur l'ensemble du territoire.")
+    st.info("**Qu'est-ce qu'on peut en déduire ?** Ces résultats montrent que la consommation énergétique par habitant est " \
+    "particulièrement élevée dans certains départements, avec un écart important entre la Seine-Maritime et les autres territoires du classement. " \
+    "Ils soulignent ainsi que la répartition de la " \
+    "consommation énergétique n'est pas uniforme en France.")
 
 #onglet 5 : conclusion
 with onglet5:
