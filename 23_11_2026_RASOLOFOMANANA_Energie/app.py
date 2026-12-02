@@ -78,7 +78,7 @@ with onglet1:
     st.write("")  # petit espace
 
     # --- La question ---
-    st.info("**La question :** Comment la consommation énergétique varie-t-elle selon les territoires, les secteurs d'activité et les années ?")
+    st.info("**Posons nous cette question :** Comment la consommation énergétique varie-t-elle selon les territoires, les secteurs d'activité et les années ?")
     st.markdown("À travers ce tableau de bord, découvrez les grandes évolutions de la consommation énergétique française et les différences qui se dessinent entre les territoires.")
 
     # --- Le plan, en 3 cartes ---
