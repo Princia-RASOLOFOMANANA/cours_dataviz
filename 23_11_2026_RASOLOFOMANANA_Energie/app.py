@@ -38,10 +38,10 @@ pop = df.groupby("code_dep")["habitants"].max()
 # Avant 2018, les secteurs étaient comptés autrement, donc je garde 2018-2025
 df = df[df["annee"] >= 2018]
 
-st.title("Électricité et gaz en France : qui consomme, où, et quand ?")
+st.title("Comment la consommation énergétique varie-t-elle selon les territoires, les secteurs d'activité et les années ?")
 st.caption("Source : Agence ORE, publié sur data.gouv.fr. Données de 2018 à 2025.")
 
-filtres et onglets
+#filtres et onglets
 st.sidebar.header("Filtres")
 filieres = st.sidebar.multiselect("Énergie", ["Électricité", "Gaz"], default=["Électricité", "Gaz"])
 annee = st.sidebar.slider("Année", 2018, 2025, 2025)
@@ -49,4 +49,4 @@ annee = st.sidebar.slider("Année", 2018, 2025, 2025)
 # d = les données filtrées selon les choix de l'utilisateur
 d = df[df["filiere"].isin(filieres)]
 
-onglet1, onglet2, onglet3, onglet4 = st.tabs(["Les années", "Les secteurs", "Les territoires", "Conclusion"])
+onglet1, onglet2, onglet3, onglet4 = st.tabs(["Introduction","Les années", "Les secteurs", "Les territoires", "Conclusion"])
