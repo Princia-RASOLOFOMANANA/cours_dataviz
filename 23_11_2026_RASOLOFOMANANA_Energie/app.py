@@ -54,7 +54,7 @@ onglet1, onglet2, onglet3, onglet4, onglet5 = st.tabs(["Introduction","Les anné
 
 #PERSONNALISATION DES ONGLETS
  #Onglet 2 : Années
-with onglet1:
+with onglet2:
     st.subheader("Est-ce qu'on consomme moins qu'avant ?")
 
     # Total par année et par énergie, en TWh (1 TWh = 1 million de MWh)
