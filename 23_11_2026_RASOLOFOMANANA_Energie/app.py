@@ -23,7 +23,6 @@ st.markdown("""
 .question { background: linear-gradient(90deg, #1E63E9, #0A1A33); color: white;
             text-align: center; font-size: 1.2rem; }
 .note { background: #F28C28; color: #0A1A33; }
-.lecture { background: #0A1A33; color: white; }
 
 </style>
 """, unsafe_allow_html=True)
@@ -124,7 +123,7 @@ La période étudiée s'étend de **2018 à 2025**. Les données antérieures à
     st.markdown('<div class="encadre note"><b>À noter :</b> les consommations ne sont pas corrigées des variations météorologiques. Les conditions climatiques peuvent donc influencer les évolutions observées.</div>', unsafe_allow_html=True)
 
     # --- Bonne lecture ---
-    st.markdown('<div class="encadre lecture"><b>Bonne lecture !</b> Utilisez les filtres à gauche pour choisir une énergie et une année, puis parcourez les graphiques et leurs interprétations pour découvrir ce que nous apprennent les données sur la consommation énergétique en France.</div>', unsafe_allow_html=True)
+    st.markdown('<b>Bonne lecture !</b> Utilisez les filtres à gauche pour choisir une énergie et une année, puis parcourez les graphiques et leurs interprétations pour découvrir ce que nous apprennent les données sur la consommation énergétique en France.</div>', unsafe_allow_html=True)
     
  #Onglet 2 : Années
 with onglet2:
