@@ -1,6 +1,6 @@
 # Énergie : la France a-t-elle changé ses habitudes ?
 
-**Lien de l’application : [https://energie-france.streamlit.app/](https://energie-france.streamlit.app/)**
+**Lien de l’application sur streamlit : [https://energie-france.streamlit.app/](https://energie-france.streamlit.app/)**
 
 Projet Dataviz - Santatriniaina RASOLOFOMANANA
 
@@ -15,14 +15,11 @@ C'est une application interactive faite avec **Streamlit**. Elle répond à la q
 Elle est faite pour les **collectivités** (régions, départements), les **acteurs de la transition énergétique** et toute personne curieuse de savoir comment la France consomme son électricité et son gaz.
 
 L'application a 5 onglets :
-
-| Onglet | Contenu |
-|---|---|
-| **Introduction** | Contexte, chiffres clés, problématique et plan |
-| **Évolution dans le temps** | Évolution de la consommation de 2018 à 2025 |
-| **Secteurs d'activité** | Répartition et évolution par secteur (industrie, résidentiel, tertiaire, agriculture) |
-| **Disparités territoriales** | Carte de France par département et top 10, en MWh par habitant |
-| **Conclusion** | Bilan et propositions pour agir |
+- **Introduction :** Contexte, chiffres clés, problématique et plan 
+- **Évolution dans le temps :**  Évolution de la consommation de 2018 à 2025 
+- **Secteurs d'activité :**  Répartition et évolution par secteur (industrie, résidentiel, tertiaire, agriculture) 
+- **Disparités territoriales :**  Carte de France par département et top 10, en MWh par habitant 
+- **Conclusion :**  Bilan et propositions pour agir 
 
 ### Aperçu onglet « Secteurs d'activité »
 
@@ -43,27 +40,29 @@ Dans chaque partie, on peut filtrer par **énergie** (électricité, gaz ou les 
 2. **Nettoyage.**
    - J'ai renommé les colonnes pour qu'elles soient plus simples.
    - J'ai corrigé les accents (« Electricité » en « Électricité », « Residentiel » en « Résidentiel »)
-   - J'ai gardé seulement la période **2018–2025**, parce qu'en 2018 la méthode de classement des secteurs a changé. 
-3. **Choix les graphiques.** Pour chaque partie de la question, j'ai choisi le graphique le plus adapté :
+   - J'ai gardé seulement la période **2018–2025**, parce qu'avant 2018 les professionnels étaient regroupés avec les particuliers, les données ne sont donc pas comparables.
+3. **Choix des graphiques.** Pour chaque partie de la question, j'ai choisi le graphique le plus adapté :
    - une **courbe** pour l'évolution dans le temps ;
    - des **barres** pour comparer les secteurs et les départements ;
    - une **carte** pour voir les différences entre territoires
-4. **Construction de l'appli.** Je l'ai construite onglet par onglet. Chaque graphique est accompagné d'une observation, puis d'une déduction.
-5. **Mise en ligne.** J'ai déployé l'appli sur Streamlit Community Cloud à partir de mon dépôt GitHub.
+4. **Adaptation des textes selon les filtres.** Pour chaque observation et interprétation, j'ai adapté le texte en fonction des filtres choisis par l'utilisateur, pour que le texte corresponde toujours au graphique affiché.
+5. **Construction de l'appli.** Je l'ai construite onglet par onglet. Chaque graphique est accompagné d'une observation, d'une interprétation d'une valeur, puis d'une déduction.
+6. **Mise en ligne.** J'ai déployé l'appli sur Streamlit Community Cloud à partir de mon dépôt GitHub.
 
 ---
 
 ## Mes résultats
 
 - **La consommation baisse.** Entre 2018 et 2025, le gaz passe de 469 à 350 TWh (**-25 %**) et l'électricité de 438 à 406 TWh (**-7 %**). Le gaz baisse beaucoup plus vite.
-- **Tous les secteurs baissent :** l'industrie de -18 %, le résidentiel de -16 %, le tertiaire de -13 % et l'agriculture de -11 %.
+- **Tous les secteurs baissent** (2018-2025, gaz et électricité confondus) : l'industrie de -18 %, le résidentiel de -16 %, le tertiaire de -13 % et l'agriculture de -11 %.
 - **Chaque énergie a son usage.** L'industrie consomme plus de la moitié du gaz (52 %), alors que l'électricité sert surtout au résidentiel (38 %) et au tertiaire (34 %).
-- **Les territoires sont très inégaux.** Quand on rapporte la consommation au nombre d'habitants, les départements industriels sont en tête : la **Seine-Maritime** consomme 28,6 MWh par habitant, contre 16,0 pour le Nord.
+- **Les territoires sont très inégaux.** Quand on rapporte la consommation au nombre d'habitants, les départements industriels sont en tête : en 2025, la **Seine-Maritime** consomme 28,6 MWh par habitant, soit 2,6 fois la moyenne nationale (11,2 MWh). Cela s'explique par sa zone industrielle et portuaire (Le Havre).
 
 **Conclusion :** La France a commencé à changer ses habitudes, surtout pour le gaz. Mais l'effort dépend beaucoup du secteur et du territoire.
 
 **Limites :**
 - Les données ne sont pas corrigées de la météo, donc un hiver doux fait baisser la consommation.
+- La consommation par habitant inclut l'industrie : elle mesure le poids économique d'un territoire plus que les habitudes de ses habitants.
 
 
 ---
@@ -76,7 +75,7 @@ Dans chaque partie, on peut filtrer par **énergie** (électricité, gaz ou les 
 4. **J’ai comparé ce qui est comparable.** Sur la carte, j'utilise des **MWh par habitant** et pas la consommation totale, sinon les départements les plus peuplés seraient toujours en tête
 5. **J’ai choisi une période cohérente.** Je n'ai gardé que 2018-2025 à cause du changement de méthode en 2018
 6. **J’ai choisi un graphique correspondant aux données.** Une courbe pour le temps, des barres pour comparer, une carte pour la géographie 
-7. **Une échelle de couleur lisible.** La carte utilise une seule couleur, du clair au foncé. L'échelle s'arrête au 95e percentile, pour que quelques départements extrêmes n'écrasent pas tous les autres
+7. **Une échelle de couleur lisible.** La carte utilise une seule couleur, du clair au foncé. L'échelle va de 0 au maximum, pour que l'écart des départements les plus consommateurs reste visible
 8. **J’ai mis des titres et des unités.** Chaque graphique a un titre qui dit ce qu'on regarde et l'unité (TWh, MWh/hab)
 
 ---
@@ -116,3 +115,4 @@ Dans chaque partie, on peut filtrer par **énergie** (électricité, gaz ou les 
 - **Le design.** Streamlit ne permet pas tout de base. Pour centrer les onglets ou faire des encadrés de couleur, j'ai dû ajouter du CSS
 - **Comprendre les données.** Au début, je n'avais pas vu le changement de méthode en 2018. J’avais aussi du mal à trouver les bons KPI parce que je ne suis pas familiarisée avec des données d’énergies.
 - **La carte.** Il a fallu relier les codes des départements du CSV à ceux du fichier GeoJSON
+- **Le plus dur : adapter les textes selon les filtres.** Au début, mes textes étaient écrits avec des chiffres fixes, donc quand on changeait de filtre, ils ne correspondaient plus au graphique. J'ai voulu améliorer l'appli, donc j'ai  dû calculer chaque valeur à partir des données filtrées, écrire les phrases avec des variables, et ajouter des conditions quand le sens change (une seule énergie, une hausse au lieu d'une baisse…). Ensuite, j'ai testé chaque combinaison de filtres pour vérifier que le texte correspondait toujours au graphique
