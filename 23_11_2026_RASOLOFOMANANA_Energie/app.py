@@ -4,10 +4,10 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-# Réglages de la page : titre de l'onglet et pleine largeur
+# titre de l'onglet 
 st.set_page_config(page_title="Électricité et gaz en France", layout="wide")
 
-# Mon style : onglets centrés, cartes de chiffres, encadrés, pied de page
+# style 
 st.markdown("""
 <style>
 /* Onglets centrés et en gras */
@@ -34,13 +34,18 @@ st.markdown("""
 .proposition .numero { color: #F28C28; font-size: 2rem; font-weight: 800; }
 .proposition .titre { font-size: 1.15rem; font-weight: 700; margin-bottom: .5rem; }
 
-/* Pied de page */
-.pied { background: #0A1A33; color: #D6DCE8; border-radius: 16px; padding: 1.5rem 2rem;
-        margin-top: 3rem; display: flex; gap: 3rem; align-items: center; flex-wrap: wrap;
-        font-size: .95rem; line-height: 1.7; }
-.pied img { background: white; padding: .5rem; border-radius: 10px; height: 70px; }
-.pied b { color: white; font-size: 1.05rem; }
-.pied a { color: #F28C28; }
+/* Cartes du plan (introduction) : même hauteur */
+.plan { border: 1px solid #DDE3EC; border-radius: 12px; padding: 1.2rem 1.4rem;
+        min-height: 170px; text-align: justify; line-height: 1.6; }
+.plan .titre { font-weight: 700; font-size: 1.05rem; margin-bottom: .5rem; }
+
+/* Pied de page : fond blanc, séparé du contenu par une ligne */
+.pied { border-top: 2px solid #DDE3EC; margin-top: 3rem; padding: 1.5rem 0 .5rem;
+        display: flex; gap: 3rem; align-items: center; flex-wrap: wrap;
+        color: #0A1A33; font-size: .95rem; line-height: 1.7; }
+.pied img { height: 70px; }
+.pied b { font-size: 1.05rem; }
+.pied a { color: #1E63E9; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -93,12 +98,13 @@ def couleur_selon(filieres):
     return BLEU_NUIT
 
 
-def texte_analyse(observation, interpretation):
-    """Affiche l'observation et l'interprétation d'une valeur, en texte justifié."""
+def texte_analyse(observation, interpretation=None):
+    """Affiche l'observation, et l'interprétation d'une valeur s'il y en a une."""
     st.markdown("#### Ce que j'observe")
     st.markdown(f'<div class="analyse">{observation}</div>', unsafe_allow_html=True)
-    st.markdown("#### Interprétation d'une valeur")
-    st.markdown(f'<div class="analyse">{interpretation}</div>', unsafe_allow_html=True)
+    if interpretation:
+        st.markdown("#### Interprétation d'une valeur")
+        st.markdown(f'<div class="analyse">{interpretation}</div>', unsafe_allow_html=True)
 
 
 def deduction(texte):
@@ -130,12 +136,14 @@ onglet1, onglet2, onglet3, onglet4, onglet5 = st.tabs(["Introduction", "Evolutio
 
 # onglet 1 : intro
 with onglet1:
-    # Texte à gauche, image à droite, alignés en haut
-    col_texte, col_image = st.columns([3, 2], gap="large", vertical_alignment="top")
+        # Texte à gauche, image à droite, centrés l'un par rapport à l'autre
+    col_texte, col_image = st.columns([3, 2], gap="large", vertical_alignment="center")
 
     with col_texte:
-        st.markdown("### Moins de gaz, des besoins en électricité qui évoluent, des territoires aux consommations très différentes… Que s'est-il passé dans nos habitudes énergétiques depuis 2018 ?")
-        st.markdown("En sept ans, la consommation de gaz en France a diminué d'environ **un quart**. Mais cette évolution cache des réalités bien différentes selon les secteurs d'activité et les départements.")
+        st.subheader("Moins de gaz, des besoins en électricité qui évoluent, des territoires aux consommations très différentes… Que s'est-il passé dans nos habitudes énergétiques depuis 2018 ?", anchor=False)
+        st.markdown("<div class='analyse'>En sept ans, la consommation de gaz en France a diminué d'environ "
+                    "<b>un quart</b>. Mais cette évolution cache des réalités bien différentes selon les "
+                    "secteurs d'activité et les départements.</div>", unsafe_allow_html=True)
 
     with col_image:
         st.image("assets/energie.jpg", width="stretch")
@@ -157,16 +165,17 @@ with onglet1:
 
     # --- Le plan, en 3 cartes ---
     st.markdown("### Décryptage de la consommation énergétique")
-    c1, c2, c3 = st.columns(3)
-    with c1.container(border=True):
-        st.markdown("**1. L'évolution dans le temps**")
-        st.write("Découvrez comment les consommations d'électricité et de gaz ont évolué entre 2018 et 2025.")
-    with c2.container(border=True):
-        st.markdown("**2. Les secteurs d'activité**")
-        st.write("Découvrez la place du résidentiel, du tertiaire, de l'industrie et de l'agriculture dans la consommation énergétique.")
-    with c3.container(border=True):
-        st.markdown("**3. Les disparités territoriales**")
-        st.write("Identifiez les départements les plus consommateurs et découvrez les différences entre les territoires.")
+    plan = [
+        ("1. L'évolution dans le temps",
+         "Découvrez comment les consommations d'électricité et de gaz ont évolué entre 2018 et 2025."),
+        ("2. Les secteurs d'activité",
+         "Découvrez la place du résidentiel, du tertiaire, de l'industrie et de l'agriculture dans la consommation énergétique."),
+        ("3. Les disparités territoriales",
+         "Identifiez les départements les plus consommateurs et découvrez les différences entre les territoires."),
+    ]
+    for colonne, (titre, texte) in zip(st.columns(3), plan):
+        colonne.markdown(f'<div class="plan"><div class="titre">{titre}</div>{texte}</div>',
+                         unsafe_allow_html=True)
 
     # --- Repères sur les données ---
     st.markdown("### Quelques repères sur les données")
@@ -327,8 +336,7 @@ with onglet4:
             "On observe que la consommation énergétique par habitant varie selon les départements. La carte "
             "montre des niveaux de consommation différents sur le territoire français. Les zones les plus "
             "foncées correspondent aux départements où la consommation par habitant est la plus élevée, "
-            "tandis que les zones plus claires indiquent une consommation plus faible.",
-            "ÉCRIS ICI UNE INTERPRÉTATION POUR LA CARTE")
+            "tandis que les zones plus claires indiquent une consommation plus faible.")
 
     # --- Texte à gauche, classement à droite ---
     col_texte, col_graph = st.columns([2, 3], gap="large", vertical_alignment="center")
