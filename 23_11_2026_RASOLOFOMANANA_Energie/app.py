@@ -271,24 +271,28 @@ with onglet3:
         st.plotly_chart(fig, width="stretch")
     
     # texte calculé
-    tab = par_secteur.pivot(index="secteur", columns="filiere", values="TWh").fillna(0)
-    tab["total"] = tab[filieres].sum(axis=1)
-    tab = tab.sort_values("total", ascending=False)
+    tab = par_secteur.pivot(index="secteur", columns="filiere", values="TWh")
     if len(filieres) == 2:
-        details = "; ".join(f"{LE[s]} : {r['Électricité']:.0f} TWh d'électricité et {r['Gaz']:.0f} TWh de gaz"
-                            for s, r in tab.iterrows())
-        obs1 = f"En {fin}, la consommation varie selon les secteurs et le type d'énergie. {details.capitalize()}."
-        s_gaz = tab["Gaz"].idxmax()
-        interp1 = (f"En {fin}, {LE[s_gaz]} consomme {tab.loc[s_gaz, 'Gaz']:.0f} TWh de gaz, "
-                   f"ce qui en fait le premier secteur consommateur de gaz.")
+        obs1 = ("La consommation énergétique varie selon les secteurs d'activité et le type d'énergie utilisé. "
+                f"L'industrie consomme davantage de gaz ({tab.loc['Industrie', 'Gaz']:.0f} TWh) que "
+                f"d'électricité ({tab.loc['Industrie', 'Électricité']:.0f} TWh). À l'inverse, dans le secteur "
+                f"résidentiel, l'électricité ({tab.loc['Résidentiel', 'Électricité']:.0f} TWh) est plus "
+                f"consommée que le gaz ({tab.loc['Résidentiel', 'Gaz']:.0f} TWh). Le secteur tertiaire présente "
+                f"également une consommation d'électricité ({tab.loc['Tertiaire', 'Électricité']:.0f} TWh) "
+                f"supérieure à celle du gaz ({tab.loc['Tertiaire', 'Gaz']:.0f} TWh). Enfin, l'agriculture "
+                "affiche les consommations les plus faibles pour les deux énergies.")
+        interp1 = (f"Dans l'industrie, la consommation de gaz atteint {tab.loc['Industrie', 'Gaz']:.0f} TWh, "
+                   "ce qui en fait le secteur qui utilise le plus cette énergie.")
     else:
         e = filieres[0]
-        details = ", ".join(f"{LE[s]} ({r[e]:.0f} TWh)" for s, r in tab.iterrows())
-        obs1 = f"En {fin}, la consommation {NOM[e]} se répartit ainsi, du plus au moins consommateur : {details}."
-        premier = tab.index[0]
-        part = tab.loc[premier, e] / tab[e].sum() * 100
-        interp1 = (f"{LE[premier].capitalize()} représente {part:.0f} % de la consommation {NOM[e]} en {fin}, "
-                   f"soit {tab.loc[premier, e]:.0f} TWh.")
+        ordre = tab[e].sort_values(ascending=False)
+        s1, s2, s3, s4 = ordre.index[:4]
+        obs1 = (f"La consommation {NOM[e]} varie selon les secteurs d'activité. "
+                f"{LE[s1].capitalize()} est le secteur qui en consomme le plus ({ordre[s1]:.0f} TWh), "
+                f"suivi {DU[s2]} ({ordre[s2]:.0f} TWh) et {DU[s3]} ({ordre[s3]:.0f} TWh). "
+                f"Enfin, {LE[s4]} affiche la consommation la plus faible ({ordre[s4]:.0f} TWh).")
+        interp1 = (f"Dans {LE[s1]}, la consommation {NOM[e]} atteint {ordre[s1]:.0f} TWh, "
+                   "ce qui en fait le secteur qui utilise le plus cette énergie.")
 
     with col_texte:
         texte_analyse(obs1, interp1)
@@ -299,26 +303,38 @@ with onglet3:
     evol = ((fin_sect / debut_sect - 1) * 100).reset_index(name="evolution").sort_values("evolution")
 
     col_texte, col_graph = st.columns([2, 3], gap="large", vertical_alignment="center")
-        # texte calculé
+    
+    # texte calculé
     if debut == fin:
-        obs2 = "Choisissez deux années différentes pour comparer l'évolution entre secteurs."
+        obs2 = "Choisissez deux années différentes pour voir l'évolution de la consommation."
         interp2 = None
     else:
-        liste = ", ".join(f"{LE[s]} ({v:+.0f} %)" for s, v in zip(evol["secteur"], evol["evolution"]))
-        if (evol["evolution"] < 0).all():
-            tendance = "diminue dans tous les secteurs"
-        elif (evol["evolution"] > 0).all():
-            tendance = "augmente dans tous les secteurs"
+        s = list(evol["secteur"])
+        v = list(evol["evolution"])
+        if max(v) < 0:
+            tendance = "diminue dans les quatre secteurs"
+            bilan = "Les évolutions sont donc toutes négatives, mais leur importance varie selon les secteurs."
+        elif min(v) > 0:
+            tendance = "augmente dans les quatre secteurs"
+            bilan = "Les évolutions sont donc toutes positives, mais leur importance varie selon les secteurs."
         else:
             tendance = "n'évolue pas dans le même sens selon les secteurs"
-        obs2 = f"Entre {debut} et {fin}, la consommation {tendance} : {liste}."
-        bas, haut = evol.iloc[0], evol.iloc[-1]
-        mot = "la plus forte baisse" if bas["evolution"] < 0 else "la plus faible hausse"
-        interp2 = (f"{LE[bas['secteur']].capitalize()} enregistre {mot}, avec {bas['evolution']:+.0f} %, "
-                   f"contre {haut['evolution']:+.0f} % pour {LE[haut['secteur']]}.")
+            bilan = "Les évolutions ne vont donc pas toutes dans le même sens."
+        plus = "la baisse la plus importante" if v[0] < 0 else "la hausse la plus faible"
+        suivi = "suivie" if s[0] in ("Industrie", "Agriculture") else "suivi"
+        obs2 = (f"La consommation énergétique {tendance} entre {debut} et {fin}. "
+                f"{LE[s[0]].capitalize()} enregistre {plus}, avec {v[0]:+.0f} %, {suivi} {DU[s[1]]} avec "
+                f"{v[1]:+.0f} %, {DU[s[2]]} avec {v[2]:+.0f} % et {DU[s[3]]} avec {v[3]:+.0f} %. {bilan}")
+        if v[0] < 0:
+            interp2 = (f"{LE[s[0]].capitalize()} enregistre une baisse de {abs(v[0]):.0f} % sur la période. "
+                       "Cela signifie que sa consommation énergétique a davantage diminué que celle des autres secteurs.")
+        else:
+            interp2 = (f"{LE[s[0]].capitalize()} enregistre une hausse de {v[0]:.0f} % sur la période. "
+                       "Cela signifie que sa consommation énergétique a moins augmenté que celle des autres secteurs.")
 
     with col_texte:
         texte_analyse(obs2, interp2)
+
     with col_graph:
         fig = px.bar(evol, x="evolution", y="secteur", orientation="h", text_auto=".0f",
                      color_discrete_sequence=[couleur_selon(filieres)],
@@ -355,7 +371,10 @@ with onglet4:
     dep["habitants"] = dep["code_dep"].map(pop)
     dep["mwh_par_hab"] = dep["conso_mwh"] / nb_annees / dep["habitants"]
     periode = f"en {fin}" if debut == fin else f"en moyenne par an, {debut}-{fin}"
-
+    moy_nat = dep["conso_mwh"].sum() / nb_annees / dep["habitants"].sum()
+    top10 = dep.nlargest(10, "mwh_par_hab")
+    noms = list(top10["departement"])
+    vals = list(top10["mwh_par_hab"])
     # couleur 
     couleur = couleur_selon(filieres)
 
@@ -371,26 +390,28 @@ with onglet4:
         fig.update_geos(fitbounds="locations", visible=False)
         st.plotly_chart(fig, width="stretch")
 
-    with col_texte:
-        texte_analyse(
+        with col_texte:
+            texte_analyse(
             "La consommation énergétique par habitant varie selon les départements. La carte "
             "montre des niveaux de consommation différents sur le territoire français. Les zones les plus "
             "foncées correspondent aux départements où la consommation par habitant est la plus élevée, "
-            "tandis que les zones plus claires indiquent une consommation plus faible.")
+            "tandis que les zones plus claires indiquent une consommation plus faible. "
+            f"Les plus foncés sont {', '.join(noms[:3])}, au-dessus de la moyenne nationale "
+            f"de {nb(moy_nat)} MWh par habitant.")
 
     # -Emplacement graphique 2
     col_texte, col_graph = st.columns([2, 3], gap="large", vertical_alignment="center")
     with col_texte:
         texte_analyse(
-            "La Seine-Maritime occupe la première place avec 28,6 MWh par habitant. Le "
-            "Haut-Rhin arrive en deuxième position avec 21,1 MWh, suivi du Jura (19,7 MWh) et de la Savoie "
-            "(19,3 MWh). Les autres départements présentent des consommations comprises entre 16 et 17 MWh "
-            "par habitant.",
-            "La consommation de la Seine-Maritime atteint 28,6 MWh par habitant, contre 16 MWh pour le Nord. "
-            "Cela représente une différence importante entre les deux départements et montre que les besoins "
-            "énergétiques ne sont pas les mêmes sur l'ensemble du territoire.")
+            f"{noms[0]} occupe la première place avec {nb(vals[0])} MWh par habitant. "
+            f"{noms[1]} arrive en deuxième position avec {nb(vals[1])} MWh, suivi par {noms[2]} "
+            f"({nb(vals[2])} MWh) et {noms[3]} ({nb(vals[3])} MWh). Les autres départements du classement "
+            f"présentent des consommations comprises entre {nb(vals[-1])} et {nb(vals[4])} MWh par habitant.",
+            f"La consommation de {noms[0]} atteint {nb(vals[0])} MWh par habitant, contre {nb(moy_nat)} MWh "
+            f"en moyenne nationale, soit {nb(vals[0] / moy_nat)} fois plus. Cela représente une différence "
+            "importante et montre que les besoins énergétiques ne sont pas les mêmes sur l'ensemble du "
+            "territoire. Cet indicateur inclut l'industrie, ce qui explique en partie ce résultat.")
     with col_graph:
-        top10 = dep.nlargest(10, "mwh_par_hab")
         fig = px.bar(top10, x="mwh_par_hab", y="departement", orientation="h", text_auto=".1f",
                      color_discrete_sequence=[couleur],
                      title=f"Les 10 départements qui consomment le plus par habitant ({periode})",
