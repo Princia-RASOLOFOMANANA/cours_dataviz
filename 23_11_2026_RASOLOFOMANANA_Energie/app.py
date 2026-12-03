@@ -281,7 +281,7 @@ with onglet3:
         fig.add_vline(x=0, line_color="black")
         st.plotly_chart(fig, width="stretch")
 
-        deduction("Entre 2018 et 2025, toutes énergies confondues, la consommation diminue dans tous les "
+    deduction("Entre 2018 et 2025, toutes énergies confondues, la consommation diminue dans tous les "
               "secteurs, mais les besoins restent différents selon les activités. L'industrie consomme "
               "davantage de gaz, tandis que le résidentiel et le tertiaire utilisent plus d'électricité. "
               "La consommation d'énergie dépend donc principalement du type d'activité et de ses besoins.")
@@ -352,7 +352,7 @@ with onglet4:
         fig.update_yaxes(categoryorder="total ascending")
         st.plotly_chart(fig, width="stretch")
 
-        deduction("En 2025, toutes énergies confondues, quelques départements consomment bien plus par "
+    deduction("En 2025, toutes énergies confondues, quelques départements consomment bien plus par "
               "habitant que la moyenne nationale. C'est le cas de la Seine-Maritime, dont la zone "
               "industrielle et portuaire du Havre pèse fortement, car la consommation par habitant "
               "inclut l'industrie. La répartition de la consommation n'est donc pas uniforme en France : "
