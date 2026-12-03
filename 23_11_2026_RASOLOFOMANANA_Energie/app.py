@@ -144,7 +144,7 @@ with onglet1:
     col_texte, col_image = st.columns([3, 2], gap="large", vertical_alignment="center")
 
     with col_texte:
-        st.subheader("Moins de gaz, des besoins en électricité qui évoluent, des territoires aux consommations très différentes… Que s'est-il passé dans nos habitudes énergétiques depuis 2018 ?", anchor=False)
+        st.subheader("Moins de gaz, des besoins en électricité qui résistent, des territoires aux consommations très différentes… Que s'est-il passé dans nos habitudes énergétiques depuis 2018 ?", anchor=False)
         st.markdown("<div class='analyse'>En sept ans, la consommation de gaz en France a diminué d'environ "
                     "<b>un quart</b>. Mais cette évolution cache des réalités bien différentes selon les "
                     "secteurs d'activité et les départements.</div>", unsafe_allow_html=True)
@@ -165,7 +165,7 @@ with onglet1:
 
     # Problematique
     st.markdown('<div class="encadre question"><b>Posons-nous cette question :</b> Comment la consommation énergétique varie-t-elle selon les territoires, les secteurs d\'activité et les années ?</div>', unsafe_allow_html=True)
-    st.markdown("Dans cet espace de découverte, explorez les grandes évolutions de la consommation énergétique française et les différences qui se dessinent entre les territoires.")
+    st.markdown("Dans cet espace de découverte, explorez les grandes évolutions de la consommation énergétique française, les différences entre secteurs d'activité et celles qui se dessinent entre les territoires.")
 
     # Plan
     st.markdown("### Décryptage de la consommation énergétique")
@@ -439,8 +439,8 @@ with onglet5:
                     '2018, alors que l\'électricité reste relativement stable. <b>Selon les secteurs '
                     'd\'activité</b>, l\'industrie est la plus consommatrice de gaz, tandis que le résidentiel '
                     'et le tertiaire utilisent davantage d\'électricité. <b>Selon les territoires</b>, les '
-                    'niveaux de consommation par habitant sont inégaux : certains départements, comme la '
-                    'Seine-Maritime, affichent des valeurs bien supérieures à d\'autres.</div>',
+                    'niveaux de consommation par habitant sont inégaux : certains départements très '
+                    'industriels, comme la Seine-Maritime, consomment plus de deux fois la moyenne nationale.</div>',
                     unsafe_allow_html=True)
     with col_image:
         st.image("assets/energie.jpg", width="stretch")
