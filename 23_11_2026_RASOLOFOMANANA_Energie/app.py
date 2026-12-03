@@ -3,6 +3,9 @@ import json
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+import os
+
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 # titre de l'onglet 
 st.set_page_config(page_title="Électricité et gaz en France", layout="wide")
