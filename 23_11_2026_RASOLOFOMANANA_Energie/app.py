@@ -218,9 +218,10 @@ with onglet2:
             "période, malgré une légère diminution à partir de 2022, avant de se maintenir autour de 400 TWh.")
 
     # Déduction
-    deduction("La consommation d'énergie en France n'évolue pas de la même manière selon le type "
-              "d'énergie. Le gaz connaît une forte baisse, tandis que l'électricité reste globalement "
-              "stable. Cela montre que la diminution de la consommation énergétique concerne surtout le gaz.")
+        deduction("Sur l'ensemble de la période 2018-2025, la consommation d'énergie en France n'évolue "
+              "pas de la même manière selon le type d'énergie. Le gaz connaît une forte baisse, tandis "
+              "que l'électricité reste globalement stable. La diminution de la consommation énergétique "
+              "concerne donc surtout le gaz.")
 
 
 # onglet 3 : Secteurs
@@ -280,11 +281,10 @@ with onglet3:
         fig.add_vline(x=0, line_color="black")
         st.plotly_chart(fig, width="stretch")
 
-    deduction("La consommation énergétique diminue dans tous les secteurs, mais les besoins restent "
-              "différents selon les activités. L'industrie consomme davantage de gaz, tandis que le "
-              "résidentiel et le tertiaire utilisent plus d'électricité. Malgré la baisse générale, "
-              "l'industrie reste le secteur le plus consommateur de gaz. Ces différences montrent que la "
-              "consommation d'énergie dépend principalement du type d'activité et de ses besoins.")
+        deduction("Entre 2018 et 2025, toutes énergies confondues, la consommation diminue dans tous les "
+              "secteurs, mais les besoins restent différents selon les activités. L'industrie consomme "
+              "davantage de gaz, tandis que le résidentiel et le tertiaire utilisent plus d'électricité. "
+              "La consommation d'énergie dépend donc principalement du type d'activité et de ses besoins.")
 
 
 # onglet 4 : Territoires
@@ -352,9 +352,11 @@ with onglet4:
         fig.update_yaxes(categoryorder="total ascending")
         st.plotly_chart(fig, width="stretch")
 
-    deduction("La consommation énergétique par habitant est particulièrement élevée dans certains "
-              "départements, avec un écart important entre la Seine-Maritime et les autres territoires du "
-              "classement. La répartition de la consommation énergétique n'est donc pas uniforme en France.")
+        deduction("En 2025, toutes énergies confondues, quelques départements consomment bien plus par "
+              "habitant que la moyenne nationale. C'est le cas de la Seine-Maritime, dont la zone "
+              "industrielle et portuaire du Havre pèse fortement, car la consommation par habitant "
+              "inclut l'industrie. La répartition de la consommation n'est donc pas uniforme en France : "
+              "elle dépend surtout de la présence d'activités industrielles.")
 
 
 # onglet 5 : conclusion
