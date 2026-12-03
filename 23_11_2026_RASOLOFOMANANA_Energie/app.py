@@ -218,10 +218,10 @@ with onglet2:
             "période, malgré une légère diminution à partir de 2022, avant de se maintenir autour de 400 TWh.")
 
     # Déduction
-        deduction("Sur l'ensemble de la période 2018-2025, la consommation d'énergie en France n'évolue "
-              "pas de la même manière selon le type d'énergie. Le gaz connaît une forte baisse, tandis "
-              "que l'électricité reste globalement stable. La diminution de la consommation énergétique "
-              "concerne donc surtout le gaz.")
+    deduction("Sur l'ensemble de la période 2018-2025, la consommation d'énergie en France n'évolue "
+            "pas de la même manière selon le type d'énergie. Le gaz connaît une forte baisse, tandis "
+            "que l'électricité reste globalement stable. La diminution de la consommation énergétique "
+            "concerne donc surtout le gaz.")
 
 
 # onglet 3 : Secteurs
