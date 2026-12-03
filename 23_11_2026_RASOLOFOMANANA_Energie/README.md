@@ -24,7 +24,7 @@ L'application a 5 onglets :
 | **Disparités territoriales** | Carte de France par département et top 10, en MWh par habitant |
 | **Conclusion** | Bilan et propositions pour agir |
 
-### Aperçu – onglet « Secteurs d'activité »
+### Aperçu onglet « Secteurs d'activité »
 
 ![Aperçu de l'onglet Secteurs d'activité](assets/apercu_secteurs.png)
 
@@ -42,8 +42,8 @@ Dans chaque partie, on peut filtrer par **énergie** (électricité, gaz ou les 
 1. **Compréhension des données.** J'ai d'abord exploré le fichier avec pandas : environ 137 000 lignes de 2011 à 2025, avec la filière (électricité ou gaz), le secteur, le département et la consommation en MWh
 2. **Nettoyage.**
    - J'ai renommé les colonnes pour qu'elles soient plus simples.
-   - J'ai corrigé les accents (« Electricité » → « Électricité », « Residentiel » → « Résidentiel »)
-   - J'ai gardé seulement la période **2018–2025**, parce qu'en 2018 la méthode de classement des secteurs a changé. Comparer avant et après 2018 aurait donné de fausses conclusions
+   - J'ai corrigé les accents (« Electricité » en « Électricité », « Residentiel » en « Résidentiel »)
+   - J'ai gardé seulement la période **2018–2025**, parce qu'en 2018 la méthode de classement des secteurs a changé. 
 3. **Choix les graphiques.** Pour chaque partie de la question, j'ai choisi le graphique le plus adapté :
    - une **courbe** pour l'évolution dans le temps ;
    - des **barres** pour comparer les secteurs et les départements ;
@@ -63,7 +63,7 @@ Dans chaque partie, on peut filtrer par **énergie** (électricité, gaz ou les 
 **Conclusion :** La France a commencé à changer ses habitudes, surtout pour le gaz. Mais l'effort dépend beaucoup du secteur et du territoire.
 
 **Limites :**
-- Les données ne sont pas corrigées de la météo : un hiver doux fait baisser la consommation.
+- Les données ne sont pas corrigées de la météo, donc un hiver doux fait baisser la consommation.
 
 
 ---
