@@ -58,8 +58,11 @@ BLEU_NUIT = "#0A1A33"
 NOM = {"Gaz": "de gaz", "Électricité": "d'électricité"}
 LE = {"Industrie": "l'industrie", "Résidentiel": "le résidentiel",
       "Tertiaire": "le tertiaire", "Agriculture": "l'agriculture"}
+DU = {"Industrie": "de l'industrie", "Résidentiel": "du résidentiel",
+      "Tertiaire": "du tertiaire", "Agriculture": "de l'agriculture"}
 
-#virgule des nombres
+
+#virgule nombre
 def nb(x):
     return f"{x:.1f}".replace(".", ",")
 
@@ -216,13 +219,21 @@ with onglet2:
         st.plotly_chart(fig, width="stretch")
 
     # changement valeur en fonction des filtres
-    t = par_an.pivot(index="annee", columns="filiere", values="TWh")
-    a0, a1 = t.index.min(), t.index.max()
+        t = par_an.pivot(index="annee", columns="filiere", values="TWh")
     phrases = []
-    for e in filieres:
-        v0, v1 = t.loc[a0, e], t.loc[a1, e]
-        phrases.append(f"La consommation {NOM[e]} passe de {v0:.0f} TWh en {a0} à {v1:.0f} TWh en {a1}, "
-                       f"soit {(v1 / v0 - 1) * 100:+.0f} %. Son niveau le plus élevé est atteint en {t[e].idxmax()}.")
+    if "Gaz" in filieres:
+        sujet = ("La consommation de gaz, initialement supérieure à celle de l'électricité,"
+                 if len(filieres) == 2 else "La consommation de gaz")
+        phrases.append(f"{sujet} connaît plusieurs fluctuations jusqu'en 2021, avant d'amorcer une baisse "
+                       "importante à partir de 2022, notamment après la crise énergétique. Elle passe ainsi "
+                       f"d'environ {round(t.loc[2018, 'Gaz'], -1):.0f} TWh en 2018 à "
+                       f"{round(t.loc[2025, 'Gaz'], -1):.0f} TWh en 2025.")
+    if "Électricité" in filieres:
+        sujet = ("À l'inverse, la consommation d'électricité" if len(filieres) == 2
+                 else "La consommation d'électricité")
+        phrases.append(f"{sujet} reste assez stable sur l'ensemble de la période, malgré une petite "
+                       "diminution à partir de 2022, avant de se maintenir autour de "
+                       f"{round(t.loc[2025, 'Électricité'], -1):.0f} TWh.")
 
     with col_texte:
         texte_analyse(" ".join(phrases))
