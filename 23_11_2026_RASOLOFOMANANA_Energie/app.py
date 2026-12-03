@@ -215,11 +215,12 @@ with onglet2:
                       title="Consommation d'électricité et de gaz par an (TWh)",
                       labels={"annee": "Année", "TWh": "Consommation (TWh)", "filiere": "Énergie"})
         fig.update_yaxes(rangemode="tozero")
+        fig.update_xaxes(dtick=1)
         fig.add_vline(x=2022, line_dash="dot", annotation_text="Crise de l'énergie")
         st.plotly_chart(fig, width="stretch")
 
     # changement valeur en fonction des filtres
-        t = par_an.pivot(index="annee", columns="filiere", values="TWh")
+    t = par_an.pivot(index="annee", columns="filiere", values="TWh")
     phrases = []
     if "Gaz" in filieres:
         sujet = ("La consommation de gaz, initialement supérieure à celle de l'électricité,"
@@ -358,7 +359,7 @@ with onglet4:
     with f1:
         filieres = choisir_energie("energie_territoires")
     with f2:
-        debut, fin = choisir_periode("periode_territoires", (2025, 2025))
+        debut, fin = choisir_periode("periode_territoires", (2024, 2025))
     d = df[df["filiere"].isin(filieres)]
 
     with open("data/departements.geojson", encoding="utf-8") as f:
@@ -384,14 +385,15 @@ with onglet4:
         fig = px.choropleth(dep, geojson=geo, locations="code_dep", featureidkey="properties.code",
                             color="mwh_par_hab", hover_name="departement",
                             color_continuous_scale=["#F3F5F9", couleur],
-                            range_color=(0, dep["mwh_par_hab"].quantile(0.95)),
+                            range_color=(0, dep["mwh_par_hab"].max()),
                             labels={"mwh_par_hab": "MWh / habitant"},
                             title=f"Consommation par habitant {periode}")
         fig.update_geos(fitbounds="locations", visible=False)
+        fig.update_layout(height=600, margin=dict(l=0, r=0, t=50, b=0))
         st.plotly_chart(fig, width="stretch")
 
-        with col_texte:
-            texte_analyse(
+    with col_texte:
+        texte_analyse(
             "La consommation énergétique par habitant varie selon les départements. La carte "
             "montre des niveaux de consommation différents sur le territoire français. Les zones les plus "
             "foncées correspondent aux départements où la consommation par habitant est la plus élevée, "
@@ -419,7 +421,7 @@ with onglet4:
         fig.update_yaxes(categoryorder="total ascending")
         st.plotly_chart(fig, width="stretch")
 
-    deduction("En 2025, toutes énergies confondues, quelques départements consomment bien plus par "
+    deduction("Sur les dernières années, toutes énergies confondue, quelques départements consomment bien plus par "
               "habitant que la moyenne nationale. C'est le cas de la Seine-Maritime, dont la zone "
               "industrielle et portuaire du Havre pèse fortement, car la consommation par habitant "
               "inclut l'industrie. La répartition de la consommation n'est donc pas uniforme en France : "
