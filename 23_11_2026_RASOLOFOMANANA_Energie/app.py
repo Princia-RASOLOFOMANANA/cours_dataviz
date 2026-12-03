@@ -258,16 +258,29 @@ with onglet3:
                      labels={"TWh": "Consommation (TWh)", "secteur": "", "filiere": "Énergie"})
         fig.update_yaxes(categoryorder="total ascending")
         st.plotly_chart(fig, width="stretch")
+    
+    # texte calculé
+    tab = par_secteur.pivot(index="secteur", columns="filiere", values="TWh").fillna(0)
+    tab["total"] = tab[filieres].sum(axis=1)
+    tab = tab.sort_values("total", ascending=False)
+    if len(filieres) == 2:
+        details = "; ".join(f"{LE[s]} : {r['Électricité']:.0f} TWh d'électricité et {r['Gaz']:.0f} TWh de gaz"
+                            for s, r in tab.iterrows())
+        obs1 = f"En {fin}, la consommation varie selon les secteurs et le type d'énergie. {details.capitalize()}."
+        s_gaz = tab["Gaz"].idxmax()
+        interp1 = (f"En {fin}, {LE[s_gaz]} consomme {tab.loc[s_gaz, 'Gaz']:.0f} TWh de gaz, "
+                   f"ce qui en fait le premier secteur consommateur de gaz.")
+    else:
+        e = filieres[0]
+        details = ", ".join(f"{LE[s]} ({r[e]:.0f} TWh)" for s, r in tab.iterrows())
+        obs1 = f"En {fin}, la consommation {NOM[e]} se répartit ainsi, du plus au moins consommateur : {details}."
+        premier = tab.index[0]
+        part = tab.loc[premier, e] / tab[e].sum() * 100
+        interp1 = (f"{LE[premier].capitalize()} représente {part:.0f} % de la consommation {NOM[e]} en {fin}, "
+                   f"soit {tab.loc[premier, e]:.0f} TWh.")
+
     with col_texte:
-        texte_analyse(
-            "La consommation énergétique varie selon les secteurs d'activité et le type "
-            "d'énergie utilisé. L'industrie consomme davantage de gaz (181 TWh) que d'électricité (105 TWh). "
-            "À l'inverse, dans le secteur résidentiel, l'électricité (153 TWh) est plus consommée que le gaz "
-            "(99 TWh). Le secteur tertiaire présente également une consommation d'électricité (137 TWh) "
-            "supérieure à celle du gaz (67 TWh). Enfin, l'agriculture affiche les consommations les plus "
-            "faibles pour les deux énergies.",
-            "Dans l'industrie, la consommation de gaz atteint 181 TWh, ce qui en fait le secteur qui utilise "
-            "le plus cette énergie.")
+        texte_analyse(obs1, interp1)
 
     # emplacement graphique 2
     debut_sect = d[d["annee"] == debut].groupby("secteur")["conso_mwh"].sum()
@@ -275,14 +288,26 @@ with onglet3:
     evol = ((fin_sect / debut_sect - 1) * 100).reset_index(name="evolution").sort_values("evolution")
 
     col_texte, col_graph = st.columns([2, 3], gap="large", vertical_alignment="center")
+        # texte calculé
+    if debut == fin:
+        obs2 = "Choisissez deux années différentes pour comparer l'évolution entre secteurs."
+        interp2 = None
+    else:
+        liste = ", ".join(f"{LE[s]} ({v:+.0f} %)" for s, v in zip(evol["secteur"], evol["evolution"]))
+        if (evol["evolution"] < 0).all():
+            tendance = "diminue dans tous les secteurs"
+        elif (evol["evolution"] > 0).all():
+            tendance = "augmente dans tous les secteurs"
+        else:
+            tendance = "n'évolue pas dans le même sens selon les secteurs"
+        obs2 = f"Entre {debut} et {fin}, la consommation {tendance} : {liste}."
+        bas, haut = evol.iloc[0], evol.iloc[-1]
+        mot = "la plus forte baisse" if bas["evolution"] < 0 else "la plus faible hausse"
+        interp2 = (f"{LE[bas['secteur']].capitalize()} enregistre {mot}, avec {bas['evolution']:+.0f} %, "
+                   f"contre {haut['evolution']:+.0f} % pour {LE[haut['secteur']]}.")
+
     with col_texte:
-        texte_analyse(
-            "La consommation énergétique diminue dans les quatre secteurs entre 2018 et 2025. "
-            "L'industrie enregistre la baisse la plus importante, avec -18 %, suivie du résidentiel avec "
-            "-16 %, du tertiaire avec -13 % et de l'agriculture avec -11 %. Les évolutions sont donc toutes "
-            "négatives, mais leur importance varie selon les secteurs.",
-            "L'industrie enregistre une baisse de 18 % sur la période. Cela signifie que sa consommation "
-            "énergétique a davantage diminué que celle des autres secteurs.")
+        texte_analyse(obs2, interp2)
     with col_graph:
         fig = px.bar(evol, x="evolution", y="secteur", orientation="h", text_auto=".0f",
                      color_discrete_sequence=[couleur_selon(filieres)],
