@@ -421,7 +421,7 @@ with onglet4:
         fig.update_yaxes(categoryorder="total ascending")
         st.plotly_chart(fig, width="stretch")
 
-    deduction("Sur les dernières années, toutes énergies confondue, quelques départements consomment bien plus par "
+    deduction("Sur les dernières années, toutes énergies confondues, quelques départements consomment bien plus par "
               "habitant que la moyenne nationale. C'est le cas de la Seine-Maritime, dont la zone "
               "industrielle et portuaire du Havre pèse fortement, car la consommation par habitant "
               "inclut l'industrie. La répartition de la consommation n'est donc pas uniforme en France : "
