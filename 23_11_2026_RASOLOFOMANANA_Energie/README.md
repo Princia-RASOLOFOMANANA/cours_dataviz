@@ -26,7 +26,7 @@ L'application a 5 onglets :
 
 ### Aperçu – onglet « Secteurs d'activité »
 
-![Aperçu de l'onglet Secteurs d'activité](assets/apercu_secteurs.webp)
+![Aperçu de l'onglet Secteurs d'activité](assets/apercu_secteurs.png)
 
 *On choisit l'énergie et la période avec les filtres. Le graphique compare la consommation de gaz (bleu) et d'électricité (orange) par secteur, avec l'observation et l'interprétation à droite.*
 
