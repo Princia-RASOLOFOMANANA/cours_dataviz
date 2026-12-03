@@ -1,6 +1,6 @@
 # Énergie : la France a-t-elle changé ses habitudes ?
 
-**Application en ligne : [https://energie-france.streamlit.app/](https://energie-france.streamlit.app/)**
+**Lien de l’application : [https://energie-france.streamlit.app/](https://energie-france.streamlit.app/)**
 
 Projet Dataviz - Santatriniaina RASOLOFOMANANA
 
