@@ -37,7 +37,7 @@ Dans chaque partie, on peut filtrer par **énergie** (électricité, gaz ou les 
 
 ---
 
-## Ma démarche
+## Ma méthodologie 
 
 1. **Compréhension des données.** J'ai d'abord exploré le fichier avec pandas : environ 137 000 lignes de 2011 à 2025, avec la filière (électricité ou gaz), le secteur, le département et la consommation en MWh
 2. **Nettoyage.**
@@ -68,20 +68,20 @@ Dans chaque partie, on peut filtrer par **énergie** (électricité, gaz ou les 
 
 ---
 
-## Règles de dataviz appliquées 
+## Voici quelques exemples de règles de dataviz appliquées 
 
-1. **Citer ses sources.** La source des données, la licence et le logo de l'Agence ORE sont en bas de l'appli
-2. **Des couleurs cohérentes.** Le gaz est toujours en bleu et l'électricité toujours en orange, dans tous les graphiques
+1. **J’ai cité les sources.** La source des données, la licence et le logo de l'Agence ORE sont en bas de l'appli
+2. **J’ai choisi des couleurs cohérentes.** Le gaz est toujours en bleu et l'électricité toujours en orange, dans tous les graphiques
 3. **Les barres commencent à zéro.** Les axes des diagrammes en barres partent de 0, pour ne pas exagérer les écarts
-4. **Comparer ce qui est comparable.** Sur la carte, j'utilise des **MWh par habitant** et pas la consommation totale, sinon les départements les plus peuplés seraient toujours en tête
-5. **Une période cohérente.** Je n'ai gardé que 2018–2025 à cause du changement de méthode en 2018
-6. **Un graphique correspondant aux données.** Une courbe pour le temps, des barres pour comparer, une carte pour la géographie 
+4. **J’ai comparé ce qui est comparable.** Sur la carte, j'utilise des **MWh par habitant** et pas la consommation totale, sinon les départements les plus peuplés seraient toujours en tête
+5. **J’ai choisi une période cohérente.** Je n'ai gardé que 2018-2025 à cause du changement de méthode en 2018
+6. **J’ai choisi un graphique correspondant aux données.** Une courbe pour le temps, des barres pour comparer, une carte pour la géographie 
 7. **Une échelle de couleur lisible.** La carte utilise une seule couleur, du clair au foncé. L'échelle s'arrête au 95e percentile, pour que quelques départements extrêmes n'écrasent pas tous les autres
-8. **Des titres et des unités.** Chaque graphique a un titre qui dit ce qu'on regarde et l'unité (TWh, MWh/hab)
+8. **J’ai mis des titres et des unités.** Chaque graphique a un titre qui dit ce qu'on regarde et l'unité (TWh, MWh/hab)
 
 ---
 
-## Lancer l'application en local
+## Pour lancer l’application en local, il faut :
 
 1. Cloner le dépôt :
    ```bash
@@ -114,5 +114,5 @@ Dans chaque partie, on peut filtrer par **énergie** (électricité, gaz ou les 
 
 - **Première fois avec Streamlit.** J'ai dû apprendre comment marchent les onglets, les colonnes, les filtres 
 - **Le design.** Streamlit ne permet pas tout de base. Pour centrer les onglets ou faire des encadrés de couleur, j'ai dû ajouter du CSS
-- **Comprendre les données.** Au début, je n'avais pas vu le changement de méthode en 2018
+- **Comprendre les données.** Au début, je n'avais pas vu le changement de méthode en 2018. J’avais aussi du mal à trouver les bons KPI parce que je ne suis pas familiarisée avec des données d’énergies.
 - **La carte.** Il a fallu relier les codes des départements du CSV à ceux du fichier GeoJSON
