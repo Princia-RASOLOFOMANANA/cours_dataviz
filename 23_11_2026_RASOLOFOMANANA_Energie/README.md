@@ -2,7 +2,7 @@
 
 **Application en ligne : [https://energie-france.streamlit.app/](https://energie-france.streamlit.app/)**
 
-Projet Dataviz – Santatriniaina RASOLOFOMANANA
+Projet Dataviz - Santatriniaina RASOLOFOMANANA
 
 ---
 
