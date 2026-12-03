@@ -55,7 +55,13 @@ st.markdown("""
 # Couleur
 COULEURS = {"Électricité": "#F28C28", "Gaz": "#1E63E9"}
 BLEU_NUIT = "#0A1A33"
+NOM = {"Gaz": "de gaz", "Électricité": "d'électricité"}
+LE = {"Industrie": "l'industrie", "Résidentiel": "le résidentiel",
+      "Tertiaire": "le tertiaire", "Agriculture": "l'agriculture"}
 
+#virgule des nombres
+def nb(x):
+    return f"{x:.1f}".replace(".", ",")
 
 @st.cache_data
 def charger_donnees():
@@ -209,13 +215,17 @@ with onglet2:
         fig.add_vline(x=2022, line_dash="dot", annotation_text="Crise de l'énergie")
         st.plotly_chart(fig, width="stretch")
 
+    # changement valeur en fonction des filtres
+    t = par_an.pivot(index="annee", columns="filiere", values="TWh")
+    a0, a1 = t.index.min(), t.index.max()
+    phrases = []
+    for e in filieres:
+        v0, v1 = t.loc[a0, e], t.loc[a1, e]
+        phrases.append(f"La consommation {NOM[e]} passe de {v0:.0f} TWh en {a0} à {v1:.0f} TWh en {a1}, "
+                       f"soit {(v1 / v0 - 1) * 100:+.0f} %. Son niveau le plus élevé est atteint en {t[e].idxmax()}.")
+
     with col_texte:
-        texte_analyse(
-            "La consommation de gaz, initialement supérieure à celle de l'électricité, connaît plusieurs "
-            "fluctuations jusqu'en 2021, avant d'amorcer une baisse importante à partir de 2022, notamment "
-            "après la crise énergétique. Elle passe ainsi d'environ 470 TWh en 2018 à 350 TWh en 2025. "
-            "À l'inverse, la consommation d'électricité reste relativement stable sur l'ensemble de la "
-            "période, malgré une légère diminution à partir de 2022, avant de se maintenir autour de 400 TWh.")
+        texte_analyse(" ".join(phrases))
 
     # Déduction
     deduction("Sur l'ensemble de la période 2018-2025, la consommation d'énergie en France n'évolue "
