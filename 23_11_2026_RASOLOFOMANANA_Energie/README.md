@@ -10,7 +10,7 @@ Projet Dataviz – Santatriniaina RASOLOFOMANANA
 
 C'est une application interactive faite avec **Streamlit**. Elle répond à la question :
 
-> **Comment la consommation énergétique varie-t-elle selon les territoires, les secteurs d'activité et les années ?**
+**Comment la consommation énergétique varie-t-elle selon les territoires, les secteurs d'activité et les années ?**
 
 Elle est faite pour les **collectivités** (régions, départements), les **acteurs de la transition énergétique** et toute personne curieuse de savoir comment la France consomme son électricité et son gaz.
 
