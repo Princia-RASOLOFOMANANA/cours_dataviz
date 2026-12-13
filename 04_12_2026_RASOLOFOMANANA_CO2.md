@@ -4,13 +4,12 @@
 
 **Données :** [émissions de CO₂ par pays](https://github.com/owid/co2-data), Our World in Data, de 1750 à 2025. Le fichier compte le CO₂ issu des énergies fossiles et de l'industrie, hors déforestation.
 
-**Outils :** Python avec `pandas` et `plotly`.
+**Outils :** Python avec `pandas`, `plotly` et `streamlit`.
 
 Pour chaque choix (indicateur, période, échelle), deux graphiques construits avec les mêmes données conduisent à des interprétations différentes. Une version améliorée, qui applique au moins 5 règles [GoldenViz](https://goldenviz.org/fr/summary.html), corrige ensuite leurs défauts.
 
-## Effet de l'indicateur : émissions totales ou par habitant
+## Choix de l'indicateur : émissions totales ou par habitant
 
-| Émissions totales | Émissions par habitant |
 |---|---|
 | ![Émissions totales](images/co2_onglet2_total.png) | ![Émissions par habitant](images/co2_onglet2_par_habitant.png) |
 | La Chine émet 12 417 Mt, soit 2,5 fois le volume des États-Unis. Le graphique la désigne comme principal responsable, sans tenir compte du nombre d'habitants. | Le Qatar arrive en tête avec 31,5 t par habitant, soit 6,6 fois la moyenne mondiale. Il ne représente pourtant que 0,3 % des émissions mondiales. |
@@ -21,18 +20,17 @@ Pour chaque choix (indicateur, période, échelle), deux graphiques construits a
 
 Chaque pays est placé selon sa part de la population mondiale et sa part des émissions mondiales. Au-dessus de la diagonale, le pays émet plus que son poids démographique. Le nombre écrit après le nom est l'indice de surémission : 3,9 pour l'Arabie saoudite, 3,1 pour les États-Unis, 1,9 pour la Chine et 0,5 pour l'Inde. Sur les 10 plus gros émetteurs, 8 sont au-dessus de la diagonale. Les axes sont logarithmiques pour que les petits pays ne soient pas tassés près de zéro : l'écart à la diagonale se lit de la même façon pour tous.
 
-**Règles GoldenViz appliquées au nuage de points**
+**Règles de dataviz appliquées**
 
-- **Clarté des unités et de l'échelle (règle 3)** : les Mt à gauche et les tonnes par habitant à droite ne se comparent pas. Le nuage utilise une seule unité sur les deux axes, le % du total mondial.
-- **Contexte d'annotation (règle 5)** : rien ne permettait de juger si une valeur est élevée. La diagonale et les deux zones nommées donnent ce repère.
-- **Surimpression dans les nuages de points (règle 13)** : peu de points, chacun nommé, avec des étiquettes placées pour ne pas se chevaucher.
-- **Économie visuelle (règle 16)** : il fallait croiser deux graphiques de tête. Les deux indicateurs sont réunis dans un seul point.
-- **Échelle appropriée (règle 17)** : sur une échelle linéaire, les petits pays seraient tassés près de zéro. Les axes sont logarithmiques, avec la même étendue en largeur et en hauteur.
+- **N°3 - Clarté des unités et de l'échelle** : les Mt à gauche et les tonnes par habitant à droite ne se comparent pas. Le nuage utilise une seule unité sur les deux axes qui est le % du total mondial
+- **N°5 - Contexte d'annotation** : rien ne permettait de juger si une valeur est élevée. La diagonale et les deux zones nommées donnent ce repère
+- **N°13 - Surimpression dans les nuages de points** : peu de points, chacun nommé, avec des étiquettes placées pour ne pas se chevaucher
+- **N°16 - Économie visuelle** : il fallait croiser deux graphiques de tête. Les deux indicateurs sont réunis dans un seul point
+- **N°17 - Échelle appropriée** : sur une échelle linéaire, les petits pays seraient tassés près de zéro. Les axes sont logarithmiques, avec la même étendue en largeur et en hauteur
 
 
-## Effet de la période : une année ou depuis 1750
+## Choix de la période : une année ou depuis 1750
 
-| Émissions de 2025 | Émissions cumulées depuis 1750 |
 |---|---|
 | ![Part des émissions de 2025](images/co2_onglet3_annee.png) | ![Part des émissions cumulées](images/co2_onglet3_cumul.png) |
 | La Chine représente 32 % des émissions de 2025. Le graphique invite à lui demander l'essentiel de l'effort, alors qu'il ne couvre qu'une année. | Les États-Unis ont émis 23 % du CO₂ mondial depuis 1750, devant la Chine (16 %). Le graphique ne dit pas si ces émissions sont anciennes ou récentes. |
@@ -43,19 +41,18 @@ Chaque pays est placé selon sa part de la population mondiale et sa part des é
 
 Les États-Unis passent de 13 % des émissions de 2025 à 23 % du cumul, la Chine de 32 % à 16 %. Le Royaume-Uni, l'Allemagne et la Russie pèsent aussi plus lourd dans le cumul. Rapporté à la population actuelle, le cumul est de 1 265 t par habitant pour les États-Unis et de 47 t pour l'Inde.
 
-**Règles GoldenViz appliquées au graphique en pente**
+**Règles de dataviz appliquées**
 
-- **Contexte d'annotation (règle 5)** : aucun lien visible entre l'année et le cumul. Chaque ligne relie les deux valeurs d'un pays.
-- **Économie visuelle (règle 16)** : il fallait chercher chaque pays dans deux graphiques. Tout est réuni dans un seul.
-- **Échelle appropriée (règle 17)** : des angles à gauche, des longueurs à droite. Le graphique utilise le même axe en %, à partir de zéro.
-- **Type de graphique (règle 18)** : les angles du camembert se comparent mal. Les valeurs sont des positions sur un axe.
-- **Cohérence des couleurs catégorielles (règle 24)** : les pays sont en couleur à gauche et tous en vert à droite. Chaque pays garde la même couleur que dans les autres graphiques.
+- **N°5 - Contexte d'annotation** : aucun lien visible entre l'année et le cumul. Chaque ligne relie les deux valeurs d'un pays;
+- **N°16 - Économie visuelle** : il fallait chercher chaque pays dans deux graphiques. Tout est réuni dans un seul;
+- **N°17 - Échelle appropriée** : des angles à gauche, des longueurs à droite. Le graphique utilise le même axe en %, à partir de zéro;
+- **N°18 - Type de graphique** : les angles du camembert se comparent mal. Les valeurs sont des positions sur un axe;
+- **N°24 - Cohérence des couleurs catégorielles** : les pays sont en couleur à gauche et tous en vert à droite. Chaque pays garde la même couleur que dans les autres graphiques.
 
-## Effet de l'échelle : linéaire ou logarithmique
+## Choix de l'échelle : linéaire ou logarithmique
 
 Les deux graphiques montrent les mêmes données. À gauche, chaque graduation de l'axe ajoute la même quantité de CO₂. À droite, chaque graduation multiplie la quantité par 10.
 
-| Échelle linéaire | Échelle logarithmique |
 |---|---|
 | ![Échelle linéaire](images/co2_onglet4_lineaire.png) | ![Échelle logarithmique](images/co2_onglet4_log.png) |
 | Les volumes se comparent bien, mais les pays du bas paraissent immobiles. | Les rythmes se comparent bien, mais les volumes paraissent proches alors que la Chine émet 14,5 fois plus que l'Iran. |
@@ -66,19 +63,19 @@ Les deux graphiques montrent les mêmes données. À gauche, chaque graduation d
 
 Depuis 1990, les émissions sont multipliées par 5,5 en Inde, par 5 en Chine et par 4 en Iran. Elles varient de −2 % aux États-Unis, de −17 % au Japon et de −31 % en Russie. L'ensemble du monde est à 171, soit +71 %.
 
-**Règles GoldenViz appliquées aux courbes en base 100**
+**Règles de dataviz appliquées**
 
-- **Contexte d'annotation (règle 5)** : aucun point de comparaison. La ligne du niveau de 1990 et la valeur du monde servent de repère.
-- **Échelle appropriée (règle 17)** : à gauche, les évolutions sont cachées ; à droite, les écarts sont écrasés. L'indice base 100 part de zéro et montre les évolutions de tous les pays.
-- **Économie visuelle (règle 16)** : deux graphiques pour une même question. Un seul graphique, lisible pour tous les pays.
-- **Type de graphique (règle 18)** : les volumes empêchent de comparer les évolutions. Tous les pays partent du même point.
-- **Référence zéro pour les valeurs divergentes (règle 25)** : hausses et baisses n'étaient pas séparées. Les hausses sont au-dessus de la ligne 100, les baisses en dessous.
+- **N°5 - Contexte d'annotation** : aucun point de comparaison. La ligne du niveau de 1990 et la valeur du monde servent de repère;
+- **N°17 - Échelle appropriée** : à gauche, les évolutions sont cachées ; à droite, les écarts sont écrasés. L'indice base 100 part de zéro et montre les évolutions de tous les pays;
+- **N°16 - Économie visuelle** : deux graphiques pour une même question. Un seul graphique, lisible pour tous les pays;
+- **N°18 - Type de graphique** : les volumes empêchent de comparer les évolutions. Tous les pays partent du même point;
+- **N°25 - Référence zéro pour les valeurs divergentes** : hausses et baisses n'étaient pas séparées. Les hausses sont au-dessus de la ligne 100, les baisses en dessous.
 
-## Réponse à la problématique
+## Conclusion
 
 ### Quels pays contribuent le plus ?
 
-Aucun pays n'arrive en tête partout. En 2025, la Chine émet le plus (31,8 % du total mondial), les États-Unis ont le plus émis depuis 1750 (23,3 %) et le Qatar émet le plus par habitant (31,5 t, pour une moyenne mondiale de 4,7 t). La Chine et les États-Unis sont dans les trois premiers à la fois pour les émissions de l'année et pour le cumul depuis 1750 : ce sont les plus gros contributeurs, mais leur responsabilité ne se mesure pas de la même façon.
+Aucun pays n'arrive en tête partout. En 2025, la Chine émet le plus (31,8 % du total mondial), les États-Unis ont le plus émis depuis 1750 (23,3 %) et le Qatar émet le plus par habitant (31,5 t, pour une moyenne mondiale de 4,7 t). La Chine et les États-Unis sont dans les trois premiers à la fois pour les émissions de l'année et pour le cumul depuis 1750, ce sont les plus gros contributeurs, mais leur responsabilité ne se mesure pas de la même façon.
 
 ### Comment l'interprétation change
 
