@@ -1,6 +1,6 @@
 # Émissions de CO₂ : une même donnée, plusieurs interprétations
 
-Les émissions de CO₂ sont au cœur des négociations sur le climat, où chaque pays défend sa part de responsabilité. Un même jeu de données peut pourtant désigner des pays différents comme principaux émetteurs, selon l'indicateur retenu et la manière de le représenter. Une visualisation n'est donc jamais neutre : ses choix orientent la conclusion du lecteur.
+Les émissions de CO₂ sont au centre des discussions sur le climat. Selon les données choisies et la manière de les présenter, les pays considérés comme les plus pollueurs peuvent être différents.
 
 Nous nous posons donc la question suivante :
 
@@ -101,7 +101,7 @@ Depuis 1990, les émissions ont été multipliées par 5,5 en Inde, par 5 en Chi
 
 ### Quels pays contribuent le plus ?
 
-Un tableau est ici plus adapté qu'un graphique car il permet de lire, pour chaque pays, sa position sur tous les indicateurs à la fois et d'en comparer les valeurs exactes. Un graphique ne pourrait montrer qu'un ou deux indicateurs sans devenir illisible. Les petites barres vertes donnent en plus un ordre de grandeur des parts sans gêner la lecture des chiffres. La dernière colonne compare le CO₂ des produits consommés par le pays au CO₂ produit sur son sol : un chiffre positif signifie qu'il importe une partie de ses émissions.
+Un tableau est ici plus adapté qu'un graphique car il permet de lire, pour chaque pays, sa position sur tous les indicateurs à la fois et d'en comparer les valeurs exactes. Un graphique ne pourrait montrer qu'un ou deux indicateurs sans devenir illisible. Les petites barres vertes donnent en plus un ordre de grandeur des parts sans gêner la lecture des chiffres. La dernière colonne compare le CO₂ des produits consommés par le pays au CO₂ produit sur son sol (un chiffre positif signifie qu'il importe une partie de ses émissions).
 
 ![Tableau de bord 2025](images/co2_tableau_de_bord.png)
 
@@ -115,7 +115,7 @@ Aucun pays n'arrive en tête sur tous les indicateurs. La Chine est le premier �
 - **Échelle** : l'échelle logarithmique fait paraître proches des volumes très différents, tandis que l'échelle linéaire masque l'évolution des petits émetteurs.
 - **Type de graphique** : sur un camembert, deux parts proches paraissent égales, alors que des barres permettent de les départager.
 
-Le classement des pays dépend donc autant des choix de représentation que des données elles-mêmes. Un graphique rigoureux annonce clairement ce qu'il mesure et ne laisse pas croire qu'il répond à une autre question.
+Le classement des pays dépend donc autant des choix de représentation que des données elles-mêmes. Un graphique bien conçu indique précisément ce qu’il mesure et ne laisse pas penser qu’il répond à une autre question.
 
 ## Limites des données
 
@@ -128,6 +128,6 @@ Le classement des pays dépend donc autant des choix de représentation que des 
 
 ## Application Streamlit
 
-Pour aller plus loin, j'ai également réalisé une application Streamlit qui reprend ces visualisations, afin d'aider par exemple un négociateur climat à comparer les pays selon plusieurs indicateurs. Elle permet de choisir l'année et le nombre de pays affichés, et contient un tableau de bord complet.
+Pour aller plus loin, j'ai également réalisé une application Streamlit qui reprend ces visualisations. Elle s'adresse par exemple à un négociateur climat : elle lui montre qu'il faut se méfier des chiffres présentés sous un seul angle, puis lui propose pour chaque question un graphique plus fiable. Elle se termine par un tableau de bord qui réunit tous les indicateurs, afin de donner l'image la plus juste possible de la responsabilité de chaque pays dans les émissions de CO₂. L'année et le nombre de pays affichés peuvent être modifiés.
 
 **Lien de l'application :**
