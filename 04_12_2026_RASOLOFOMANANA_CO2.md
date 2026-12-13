@@ -130,4 +130,4 @@ Le classement des pays dépend donc autant des choix de représentation que des 
 
 Pour aller plus loin, j'ai également réalisé une application Streamlit qui reprend ces visualisations. Elle s'adresse par exemple à un négociateur climat : elle lui montre qu'il faut se méfier des chiffres présentés sous un seul angle, puis lui propose pour chaque question un graphique plus fiable. Elle se termine par un tableau de bord qui réunit tous les indicateurs, afin de donner l'image la plus juste possible de la responsabilité de chaque pays dans les émissions de CO₂. L'année et le nombre de pays affichés peuvent être modifiés.
 
-**Lien de l'application :**
+**Lien vers l'application : https://co2-emissions-pays.streamlit.app/**
